@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: drape-dew-store
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: OPENAI_MODEL
+        value: gpt-6.3-astra
+      - key: OPENAI_API_KEY
+        sync: false
