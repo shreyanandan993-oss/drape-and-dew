@@ -1,62 +1,49 @@
-# Drape & Dew — fashion & beauty storefront
+# Drape & Dew
 
-An original shopping storefront concept with beauty, skincare, fragrance, fashion and accessories.
+A fashion and beauty storefront demo for exploring makeup, skincare, fragrance, clothing and accessories. It pairs an editorial shopping experience with interactive 3D-style visuals, camera-based shade previews and a personal shopping guide.
+
+**Live storefronts:** [Render](https://drape-dew-store.onrender.com) · [Vercel](https://drape-and-dew.vercel.app)
+**License:** [MIT](LICENSE)
+
+## Features
+
+- Browse and search a curated catalog across beauty, skincare, fashion, fragrance and accessories.
+- Explore interactive, pointer-movable 3D-style product visuals and product details.
+- Preview lipstick, foundation and concealer shades with the camera after choosing to start the preview.
+- Save products and use a shopping bag with item totals, delivery and estimated GST breakdowns.
+- Ask the style guide for product suggestions based on preferences and a stated budget.
+- Find help and order tracking flows that can connect to a real support desk and order service.
+- Use sample catalog entries with retailer links for current price and availability checks.
+
+This is a storefront prototype. It does not process payments or connect to retailer checkout. Catalog prices are snapshots; items marked “sample price” are illustrative. Live AI, support and order tracking require the corresponding service credentials and endpoints.
 
 ## Run locally
 
-Requires Node.js 20 or newer. The project has no package dependencies.
+Requires Node.js 20 or newer. The app has no npm package dependencies.
 
 ```sh
 npm start
 ```
 
-Open [http://127.0.0.1:4173](http://127.0.0.1:4173).
-
-## Store features
-
-- A prominent catalogue search synced with the header search, category filters, product details, saved items, bag and responsive 3D-style product art.
-- Editorial product photography across makeup, skincare, fragrance, fashion and accessories. Product-card photos are illustrative; retailer links remain the source for the exact listed product.
-- A larger sample catalog with Maybelline and Lakmé lip colors, base makeup, fragrance, kurta sets, dresses and bags.
-- Expanded skincare: multiple cleansers, under-eye creams, de-tan cream, niacinamide and vitamin C serums, toner, moisturizers and night creams. Shop-by-type chips filter each skincare range.
-- Expanded Myntra-inspired dress and tops edits, including maxi, midi, ethnic, halter and bodycon dresses, plus halter, fitted, embroidered, tank, crop and jersey tops. Product photos rotate through varied editorial images rather than repeating the earlier dress and mascara thumbnails.
-- New sample range: brown, dark-brown and grey mascara; women’s T-shirts and varied top silhouettes; backpacks, totes and shoulder bags; short kurtas and Anarkali kurtas. New entries use “Brand to be specified” and clearly marked sample prices until the brands are chosen.
-- Retail price snapshots linked to Nykaa or Myntra. The latest additions were checked between 13 and 15 Dec 2026; retailer prices, offers, sizes and stock can change. The links open each retailer for current details. This demo is not connected to their inventory, checkout or affiliate program.
-- The bag shows each item's unit and line total, a ₹49 demo delivery fee (waived at ₹1,499), and an estimated GST split included in the listed item prices. The demo uses 18% for beauty and other listed goods and 5% for readymade apparel up to ₹2,500 per piece; it does not add GST a second time. Rates follow the [CBIC goods rate table](https://cbic-gst.gov.in/hindi/gst-goods-services-rates.html), the [Ministry of Textiles summary](https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/sep/doc2025917639401.pdf) and 56th GST Council rate changes effective 22 Sep 2025. Exact HSN classification and invoice tax belong to the seller.
-- Face-tracked lipstick, foundation and concealer previews. Camera access begins only after a shopper taps **Start camera**; it stops when the preview closes, the shopper stops it, or the page is left. The browser loads MediaPipe and its face-landmark model on first use. Try-on is a shade preview, not a live stock match.
-- An interactive style guide with short-lived chat context, arbitrary shopper questions, catalog-grounded product picks, and skin type/concern follow-ups. It uses skincare suitability tags and the shopper’s stated budget; it does not diagnose skin. Without an AI key, a local preference guide still works. With `OPENAI_API_KEY`, the server uses the OpenAI Responses API and local catalog. Chat context stays in the current browser tab and the prompt/history are sent to OpenAI for replies.
-- Order status questions open a private order lookup form. Order number and checkout email go to the configured tracking service, never to the AI. Return, refund, cancellation, payment and item-issue questions route to the Help Centre instead of receiving guessed policy or account information.
-- A help desk with FAQs, a support form and order lookup. Real support submission and order tracking require the store’s support and order-service connectors. The demo never fabricates tracking results; it says when those services are not connected.
-- Private integration keys are read by `server.js`; they are never sent to browser JavaScript.
-
-### Product imagery
-
-The image URLs are listed in `data/products.js`. Product card photos are editorial references except where a branded product image is explicitly sourced; use each Nykaa or Myntra link for the exact product image, listing and current availability. The revised mascara images show Maybelline Colossal and Sky High packaging. Fashion images illustrate different silhouettes, colors and styling; they are not a promise that a marketplace listing will match the photo. The project combines licensed-source editorial images and publicly served product photos, such as [Unsplash fashion photos](https://unsplash.com/s/photos/women-dresses) and [Nykaa skincare product images](https://www.nykaa.com/skin/cleansers/cleanser/c/8380).
+Then open [http://localhost:4173](http://localhost:4173).
 
 ## Configuration
 
-Copy `.env.example` to `.env` and configure only the services you have access to. Start with:
+Copy `.env.example` to `.env` and add only the credentials for services you have configured. Keep secrets in the server environment; never put them in browser code or commit them.
 
-```sh
-node --env-file=.env server.js
-```
+- `OPENAI_API_KEY` enables AI-backed shopping guidance. Without it, the local preference guide is available.
+- `CATALOG_API_URL` and `CATALOG_API_KEY` optionally connect a product catalog.
+- `ORDER_TRACKING_API_URL` and `ORDER_TRACKING_API_KEY` optionally connect order lookup.
+- `SUPPORT_API_URL` and `SUPPORT_API_KEY` optionally connect customer support.
 
-### Retail catalog
+The expected request and response shapes are documented in [server.js](server.js) and `.env.example`. Camera access is requested only when a shopper starts a shade preview. Chat prompts are sent to OpenAI when the AI integration is configured; order lookup details are sent only to the configured tracking service.
 
-`CATALOG_API_URL` may return a JSON array or an object with a `products` array. Add `CATALOG_API_KEY` if the provider requires a Bearer token. Local sample products live in `data/products.js` and are shared by the browser and server.
+## Deploy on Render
 
-### AI style guide
+The repo includes a Render Blueprint at [render.yaml](render.yaml). It describes the Node web service, `npm start` command, `/healthz` health check and optional OpenAI secret.
 
-Set `OPENAI_API_KEY` and, if needed, `OPENAI_MODEL`. The server sends the preference prompt and a compact product catalog to the OpenAI Responses API. The frontend never receives the key. Without a key, the local preference guide still works.
+The Drape & Dew service is available at [drape-dew-store.onrender.com](https://drape-dew-store.onrender.com). The Render service is linked to this GitHub project; pushes to its configured branch can publish updates automatically. Add private integration values in the Render Dashboard under the service’s environment settings.
 
-### Deploy on Render
+## License
 
-`render.yaml` defines the Node web service, `/healthz` health check, automatic deploys and a private OpenAI key prompt. Create the service from a Git repository in Render, then enter the OpenAI key in Render’s secure setup flow. The source repository must be pushed to a Git provider first; the current checkout has no remote attached. Render does not include an order database, help-desk inbox or tracking adapter. Add `ORDER_TRACKING_API_URL`, `ORDER_TRACKING_API_KEY`, `SUPPORT_API_URL` and `SUPPORT_API_KEY` to the Render service only after you have the real service endpoints and keys; without them, the app reports that live tracking or support submission is unavailable.
-
-The server listens on Render’s assigned `PORT` and binds to `0.0.0.0`. See Render’s [Blueprint reference](https://render.com/docs/blueprint-spec) and [Node/Express deploy guide](https://render.com/docs/deploy-node-express-app) for the dashboard flow.
-
-### Help desk and order tracking
-
-- `SUPPORT_API_URL` accepts a JSON `POST` with `email`, `topic` and `message`; `SUPPORT_API_KEY` is optional.
-- `ORDER_TRACKING_API_URL` accepts a `GET` with `orderId` and `email` query parameters; `ORDER_TRACKING_API_KEY` is optional. The response can include `status`, `carrier`, `trackingNumber`, `estimatedDelivery`, and `events` with `label`, `timestamp` and `complete` fields.
-
-All integration URLs must use HTTPS. Support messages and order lookup details are sent only to the corresponding service when configured. No payment processor, live retailer checkout, order database or support inbox is bundled with this demo.
+The original project code and documentation are released under the MIT License. Third-party product photos, fonts and other assets remain subject to their own licenses and provider terms.

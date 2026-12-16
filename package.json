@@ -2,7 +2,8 @@
   "name": "shreya-nandan-fashion-beauty-store",
   "version": "0.1.0",
   "private": true,
-  "description": "A fashion and beauty storefront starter for Drape & Dew.",
+  "license": "MIT",
+  "description": "A fashion and beauty storefront demo with interactive shade previews and personalized shopping guidance.",
   "scripts": {
     "start": "node server.js",
     "build": "mkdir -p public/data && cp index.html styles.css app.js public/ && cp data/products.js public/data/products.js"
