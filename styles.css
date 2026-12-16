@@ -713,3 +713,63 @@ main { max-width: 1430px; padding: 0 4.3% 45px; margin: 0 auto; }
   .assistant-launch,.assistant-panel,.customer-center-modal {transition:none;animation:none;}
   .assistant-launch:hover {transform:none;}
 }
+
+
+/* Dewdrop Dash mini game */
+.game-card {position:relative;display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:20px;align-items:center;margin:27px 0 28px;padding:24px 28px;border:1px solid #eaded6;border-radius:14px;background:linear-gradient(112deg,#fbf3ee 0%,#f6f0e8 56%,#edf1e8 100%);box-shadow:0 12px 34px rgba(84,56,55,.045);}
+.game-card-copy {max-width:510px;}
+.game-card-copy h2 {margin:5px 0 8px;color:#302a28;font:500 25px/1.14 "Playfair Display",serif;letter-spacing:-.03em;}
+.game-card-copy h2 em {color:var(--berry);}
+.game-card-copy p {max-width:440px;margin:0 0 13px;color:#766d67;font-size:10px;line-height:1.7;}
+.game-open-button {font-size:9px;}
+.game-note {display:block;margin-top:9px;color:#9a8c84;font-size:8px;line-height:1.5;}
+.game-preview {display:grid;justify-items:center;gap:8px;}
+.game-preview-orbit {position:relative;display:flex;align-items:center;justify-content:center;width:150px;height:120px;border:1px solid rgba(102,125,105,.22);border-radius:50%;transform:rotate(-13deg);}
+.game-preview-orbit::before,.game-preview-orbit::after {content:"";position:absolute;inset:9px -12px;border:1px solid rgba(139,91,99,.17);border-radius:50%;transform:rotate(39deg);}
+.game-preview-orbit::after {inset:17px -6px;border-color:rgba(102,125,105,.14);transform:rotate(-34deg);}
+.game-preview-star,.game-preview-charm {position:absolute;color:#aa735f;font-size:18px;}
+.game-preview-star {top:8px;right:22px;}
+.game-preview-charm {bottom:10px;left:19px;color:#9a6671;}
+.game-preview-bead {position:absolute;z-index:1;width:16px;height:16px;border:2px solid #fffaf4;border-radius:50%;background:linear-gradient(135deg,#f4ddd3,#ce8f88);box-shadow:0 3px 8px rgba(89,54,57,.16);}
+.game-preview-bead.bead-one {left:29px;top:33px;}.game-preview-bead.bead-two {left:41px;top:54px;}.game-preview-bead.bead-three {left:59px;top:69px;}.game-preview-bead.bead-four {left:83px;top:76px;}.game-preview-bead.bead-five {left:105px;top:67px;}
+.game-preview-bead.bead-head {left:117px;top:46px;display:grid;place-items:center;width:25px;height:25px;background:radial-gradient(circle at 30% 25%,#fff4dd,#d9c290 68%,#8d9a7d);color:#536b5d;font:italic 14px "Playfair Display",serif;}
+.game-preview-caption {color:#917e74;font-size:7px;font-weight:700;letter-spacing:.15em;}
+.game-panel {grid-column:1/-1;padding-top:19px;border-top:1px solid rgba(125,95,88,.16);}
+.game-panel[hidden] {display:none;}
+.game-hud {display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px;}
+.game-hud .section-overline {font-size:7px;}
+.game-hud p {margin:4px 0 0;color:#796f69;font-size:9px;}
+.game-scoreboard {display:flex;gap:8px;}
+.game-scoreboard span {display:grid;min-width:66px;gap:2px;padding:7px 9px;border:1px solid #eee1d8;border-radius:7px;background:rgba(255,253,250,.78);color:#91847c;font-size:7px;text-transform:uppercase;letter-spacing:.1em;}
+.game-scoreboard strong {color:#603e4f;font:500 16px "Playfair Display",serif;letter-spacing:0;}
+.game-play-area {display:grid;grid-template-columns:minmax(240px,440px) minmax(190px,1fr);gap:22px;align-items:center;}
+.game-play-area canvas {display:block;width:min(100%,440px);height:auto;aspect-ratio:1;border:1px solid rgba(105,76,71,.15);border-radius:11px;background:#f7f3eb;box-shadow:0 12px 24px rgba(60,45,42,.09);touch-action:none;}
+.game-side-controls {display:grid;justify-items:start;gap:12px;}
+.game-buttons {display:flex;flex-wrap:wrap;gap:7px;}
+.game-action-button {min-height:35px;padding:0 11px;border:1px solid #e3d2c9;border-radius:7px;background:#fffdfa;color:#694958;font:700 8px "DM Sans",sans-serif;cursor:pointer;}
+.game-action-button:hover {background:#f6e8e2;}
+.game-action-button--primary {border-color:#543749;background:#543749;color:#fff9f4;}
+.game-action-button--primary:hover {background:#704759;}
+.game-instructions {max-width:250px;margin:0;color:#82766f;font-size:8px;line-height:1.7;}
+.game-instructions kbd {display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 4px;border:1px solid #e5d9d1;border-radius:4px;background:#fffdfa;color:#76545d;font:700 8px "DM Sans",sans-serif;}
+.game-pad {display:grid;grid-template-columns:repeat(3,34px);grid-template-rows:repeat(3,32px);gap:4px;justify-items:center;align-items:center;}
+.game-pad button {width:32px;height:30px;border:1px solid #e4d3ca;border-radius:7px;background:#fffdfa;color:#684656;font-size:13px;touch-action:manipulation;cursor:pointer;}
+.game-pad button:active {background:#f1ded8;transform:scale(.96);}
+.game-pad-center {color:#ad7a69;font-size:12px;}
+.game-card button:focus-visible {outline:2px solid #914d5e;outline-offset:3px;}
+@media (max-width:760px) {
+  .game-card {grid-template-columns:1fr;gap:17px;margin:22px 0;padding:18px;}
+  .game-card-copy h2 {font-size:22px;}
+  .game-preview {grid-row:2;}
+  .game-preview-orbit {width:137px;height:98px;}
+  .game-panel {grid-row:3;}
+  .game-hud {align-items:flex-start;flex-direction:column;}
+  .game-play-area {grid-template-columns:1fr;justify-items:center;gap:14px;}
+  .game-play-area canvas {width:min(100%,440px);}
+  .game-side-controls {width:100%;justify-items:center;text-align:center;}
+  .game-buttons {justify-content:center;}
+  .game-instructions {max-width:320px;}
+}
+@media (prefers-reduced-motion: reduce) {
+  .game-action-button,.game-pad button {transition:none;}
+}

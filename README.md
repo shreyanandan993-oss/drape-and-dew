@@ -31,15 +31,31 @@ The primary public demo is hosted on Render: [drape-dew-store.onrender.com](http
 
 A static preview is also available on Vercel: [drape-and-dew.vercel.app](https://drape-and-dew.vercel.app).
 
+## GitHub Releases and Packages
+
+A **Release** is a named, versioned snapshot of a project, usually with notes about what changed and sometimes downloadable source or build files. Drape & Dew has no numbered release yet. That is fine for a prototype that is updated continuously from `main`; a release is useful when there is a stable milestone to share.
+
+A **Package** is a built or reusable software artifact published to a registry, such as an npm library or a container image. This storefront is run directly as a Render web service, so it does not need a published package. The empty Releases and Packages areas in GitHub are expected and do not indicate a deployment problem.
+
+## Play Dewdrop Dash
+
+Open the Render demo and scroll to **Dewdrop Dash** for a free Snake-style mini game. Guide the dewdrop trail to collect star charms, avoid the walls and your own trail, and try to beat the best score saved in that browser. Play with the arrow keys or WASD, use the on-screen arrows on touch devices, or swipe across the board. No sign-in or download is needed.
+
+The browser game is written in JavaScript. An optional desktop version is also written in Python with Tkinter, included as `games/dewdrop_dash.py`. GitHub detects the repository’s language panel from source files automatically; it is not a manual setting.
+
 ## Run locally
 
-Requires Node.js 20 or newer. The project has no npm package dependencies.
+The storefront requires Node.js 20 or newer and has no npm package dependencies.
 
 ```sh
 npm start
 ```
 
-Open [http://localhost:4173](http://localhost:4173).
+Open [http://localhost:4173](http://localhost:4173). The Python desktop game is optional; run it with Python 3 and Tkinter:
+
+```sh
+python3 games/dewdrop_dash.py
+```
 
 ## Optional service connections
 

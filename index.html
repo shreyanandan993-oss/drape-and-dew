@@ -168,6 +168,39 @@
             <div class="ritual-aside"><span>01 — 03</span><p>Three quick choices.<br />Your kind of good.</p></div>
           </section>
 
+          <section class="game-card" aria-labelledby="gameHeading">
+            <div class="game-card-copy">
+              <span class="section-overline">A LITTLE PLAY BREAK · NO SIGN-IN NEEDED</span>
+              <h2 id="gameHeading">Meet <em>Dewdrop Dash.</em></h2>
+              <p>Guide a trail of little dewdrops, collect the beauty charms and see how long you can keep your loop going.</p>
+              <button class="button button-dark game-open-button" id="gameToggle" type="button" aria-expanded="false" aria-controls="gamePanel">Play the mini game <span aria-hidden="true">↗</span></button>
+              <small class="game-note">Free to play in your browser · your best score stays on this device</small>
+            </div>
+            <div class="game-preview" aria-hidden="true">
+              <div class="game-preview-orbit"><span class="game-preview-star">✦</span><span class="game-preview-charm">✿</span><span class="game-preview-bead bead-one"></span><span class="game-preview-bead bead-two"></span><span class="game-preview-bead bead-three"></span><span class="game-preview-bead bead-four"></span><span class="game-preview-bead bead-five"></span><span class="game-preview-bead bead-head">d</span></div>
+              <span class="game-preview-caption">COLLECT · GLOW · GO AGAIN</span>
+            </div>
+            <div class="game-panel" id="gamePanel" hidden>
+              <div class="game-hud">
+                <div><span class="section-overline">YOUR DEWDROP RUN</span><p id="gameStatus" role="status" aria-live="polite">The run begins as soon as you open the game.</p></div>
+                <div class="game-scoreboard"><span>Score <strong id="gameScore">00</strong></span><span>Best <strong id="gameBest">00</strong></span></div>
+              </div>
+              <div class="game-play-area">
+                <canvas id="gameCanvas" width="440" height="440" role="img" aria-label="Dewdrop Dash game board. Use the arrow keys or on-screen controls to collect the star charms and avoid the walls and your own trail."></canvas>
+                <div class="game-side-controls">
+                  <div class="game-buttons"><button class="game-action-button game-action-button--primary" id="gameStart" type="button">Start</button><button class="game-action-button" id="gamePause" type="button">Pause</button><button class="game-action-button" id="gameRestart" type="button">New round</button></div>
+                  <p class="game-instructions">Use <kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd> or <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd>. On a phone, tap the arrows or swipe the board.</p>
+                  <div class="game-pad" aria-label="Touch game controls">
+                    <span></span><button type="button" data-game-direction="up" aria-label="Move up">↑</button><span></span>
+                    <button type="button" data-game-direction="left" aria-label="Move left">←</button><span class="game-pad-center" aria-hidden="true">✦</span><button type="button" data-game-direction="right" aria-label="Move right">→</button>
+                    <span></span><button type="button" data-game-direction="down" aria-label="Move down">↓</button><span></span>
+                  </div>
+                  <small class="game-note">Collect the star. Avoid the edge and your trail.</small>
+                </div>
+              </div>
+            </div>
+          </section>
+
           <section class="newsletter-row" id="newsletter">
             <div><span class="section-overline">A NOTE FROM DRAPE & DEW</span><h2>Good things, <em>occasionally.</em></h2><p>New drops, kind little perks, no noise.</p></div>
             <form class="newsletter-form" id="newsletterForm"><label class="visually-hidden" for="emailInput">Email address</label><input id="emailInput" type="email" placeholder="Your email address" required /><button type="submit" aria-label="Join the Drape &amp; Dew edit">Join the edit <span>↗</span></button></form>
@@ -282,5 +315,6 @@
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <script src="data/products.js" defer></script>
     <script src="app.js" defer></script>
+    <script src="game.js" defer></script>
   </body>
 </html>
