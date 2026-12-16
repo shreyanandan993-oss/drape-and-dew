@@ -1,49 +1,57 @@
 # Drape & Dew
 
-A fashion and beauty storefront demo for exploring makeup, skincare, fragrance, clothing and accessories. It pairs an editorial shopping experience with interactive 3D-style visuals, camera-based shade previews and a personal shopping guide.
+**A considered edit for beauty, skincare and everyday style.**
 
-**Live storefronts:** [Render](https://drape-dew-store.onrender.com) · [Vercel](https://drape-and-dew.vercel.app)
-**License:** [MIT](LICENSE)
+[Open the live Render demo](https://drape-dew-store.onrender.com) · [Open the Vercel preview](https://drape-and-dew.vercel.app) · [MIT License](LICENSE)
 
-## Features
+![Drape & Dew concept visual: scattered beauty and fashion shopping needs connected to discovery, shade preview, personal guidance and support](docs/visuals/shopping-journey.svg)
 
-- Browse and search a curated catalog across beauty, skincare, fashion, fragrance and accessories.
-- Explore interactive, pointer-movable 3D-style product visuals and product details.
-- Preview lipstick, foundation and concealer shades with the camera after choosing to start the preview.
-- Save products and use a shopping bag with item totals, delivery and estimated GST breakdowns.
-- Ask the style guide for product suggestions based on preferences and a stated budget.
-- Find help and order tracking flows that can connect to a real support desk and order service.
-- Use sample catalog entries with retailer links for current price and availability checks.
+*This original visual explains the design opportunity explored by the prototype. It is not an app screenshot, product research, or a claim that every shopper has the same needs.*
 
-This is a storefront prototype. It does not process payments or connect to retailer checkout. Catalog prices are snapshots; items marked “sample price” are illustrative. Live AI, support and order tracking require the corresponding service credentials and endpoints.
+## The problem this prototype explores
+
+People shopping for beauty and everyday fashion may have to move between separate product pages to explore skincare, makeup, clothing and accessories. It can be difficult to find relevant options, compare sample shades, and narrow a large catalogue around personal preferences. Those extra steps can make a simple shopping choice feel uncertain.
+
+**Design question:** How might one thoughtful shopping experience help someone discover relevant products, preview example shades and find a personal edit across beauty and fashion?
+
+This is a design hypothesis for a prototype, not a validated research finding. Drape & Dew explores the question through a searchable catalogue, camera-based shade previews and a preference-led guide.
+
+## What the prototype demonstrates
+
+- **Discover:** Search products and browse by category, mood and product type across makeup, skincare, fashion, fragrance and accessories.
+- **Preview:** Compare sample lipstick, foundation and concealer shades in a camera preview. The preview starts only after the visitor chooses to enable the camera; lighting and screens affect how shades appear.
+- **Personalise:** Ask the shopping guide for product ideas based on preferences and budget. Without an AI key, the local preference guide remains available.
+- **Keep context:** Save products, review bag totals with estimated GST, and explore help and order-tracking flows.
+
+This is a storefront prototype. It does not process payments or connect to retailer checkout. The catalogue includes demo items; retailer links are the place to confirm a product’s current price and availability. Live AI, customer-care and order lookup require their respective service credentials and endpoints.
+
+## Live deployment
+
+The primary public demo is hosted on Render: [drape-dew-store.onrender.com](https://drape-dew-store.onrender.com). The Render web service is linked to this GitHub repository’s `main` branch and is configured to auto-deploy new commits. Its Node service starts with `npm start`; `render.yaml` contains the service setup and `/healthz` health-check path.
+
+A static preview is also available on Vercel: [drape-and-dew.vercel.app](https://drape-and-dew.vercel.app).
 
 ## Run locally
 
-Requires Node.js 20 or newer. The app has no npm package dependencies.
+Requires Node.js 20 or newer. The project has no npm package dependencies.
 
 ```sh
 npm start
 ```
 
-Then open [http://localhost:4173](http://localhost:4173).
+Open [http://localhost:4173](http://localhost:4173).
 
-## Configuration
+## Optional service connections
 
-Copy `.env.example` to `.env` and add only the credentials for services you have configured. Keep secrets in the server environment; never put them in browser code or commit them.
+Copy `.env.example` to `.env` and add credentials only for services you have configured. Keep secrets in the server environment; never put them in browser code or commit them.
 
-- `OPENAI_API_KEY` enables AI-backed shopping guidance. Without it, the local preference guide is available.
-- `CATALOG_API_URL` and `CATALOG_API_KEY` optionally connect a product catalog.
+- `OPENAI_API_KEY` enables AI-backed shopping guidance.
+- `CATALOG_API_URL` and `CATALOG_API_KEY` optionally connect an external product catalogue.
 - `ORDER_TRACKING_API_URL` and `ORDER_TRACKING_API_KEY` optionally connect order lookup.
-- `SUPPORT_API_URL` and `SUPPORT_API_KEY` optionally connect customer support.
+- `SUPPORT_API_URL` and `SUPPORT_API_KEY` optionally connect a customer-care service.
 
-The expected request and response shapes are documented in [server.js](server.js) and `.env.example`. Camera access is requested only when a shopper starts a shade preview. Chat prompts are sent to OpenAI when the AI integration is configured; order lookup details are sent only to the configured tracking service.
+Without these connections, the app labels the relevant actions as demo or unavailable instead of claiming a live service is connected. Camera permission is requested only when a visitor starts the shade preview.
 
-## Deploy on Render
+## License and imagery
 
-The repo includes a Render Blueprint at [render.yaml](render.yaml). It describes the Node web service, `npm start` command, `/healthz` health check and optional OpenAI secret.
-
-The Drape & Dew service is available at [drape-dew-store.onrender.com](https://drape-dew-store.onrender.com). The Render service is linked to this GitHub project; pushes to its configured branch can publish updates automatically. Add private integration values in the Render Dashboard under the service’s environment settings.
-
-## License
-
-The original project code and documentation are released under the MIT License. Third-party product photos, fonts and other assets remain subject to their own licenses and provider terms.
+The original project code and documentation are released under the [MIT License](LICENSE). Product photos, fonts and other third-party assets remain subject to their own licenses and provider terms.
