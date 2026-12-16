@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="300" viewBox="0 0 960 300" role="img" aria-labelledby="title desc">
+  <title id="title">Dewdrop Dash — a little play break</title>
+  <desc id="desc">A looping snake game preview in Drape and Dew colors. A dewdrop winds across the board toward a star charm.</desc>
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fbf5ee"/><stop offset="1" stop-color="#edf1e7"/></linearGradient>
+    <linearGradient id="head" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9cad8d"/><stop offset="1" stop-color="#526d5d"/></linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f1d5c8"/><stop offset="1" stop-color="#d8918b"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#654c45" flood-opacity=".14"/></filter>
+    <path id="route" d="M360 185 C390 128 430 126 465 165 S530 212 565 165 S630 118 668 154 S730 199 760 152 S730 111 690 125"/>
+  </defs>
+  <rect x="1" y="1" width="958" height="298" rx="24" fill="url(#paper)" stroke="#e7ddd4"/>
+  <text x="40" y="52" fill="#8b5b63" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="3">DRAPE &amp; DEW · A LITTLE PLAY BREAK</text>
+  <text x="40" y="102" fill="#322a29" font-family="Georgia,serif" font-size="34">Dewdrop Dash</text>
+  <text x="40" y="135" fill="#756b64" font-family="Arial,sans-serif" font-size="15">Collect a star. Keep your loop going.</text>
+  <g fill="#8d9d83" font-family="Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="1.5">
+    <text x="42" y="196">COLLECT</text><text x="139" y="196" fill="#b18a72">·</text><text x="158" y="196">GLOW</text><text x="225" y="196" fill="#b18a72">·</text><text x="244" y="196">GO AGAIN</text>
+  </g>
+  <g transform="translate(40 222)" font-family="Arial,sans-serif" font-size="11" fill="#81766e">
+    <rect width="82" height="35" rx="9" fill="#fffaf4" stroke="#e7d9cf"/><text x="16" y="22">↑ ↓ ← →</text>
+    <rect x="92" width="58" height="35" rx="9" fill="#fffaf4" stroke="#e7d9cf"/><text x="111" y="22">W A S D</text>
+  </g>
+  <rect x="320" y="34" width="604" height="232" rx="18" fill="#fcfaf5" stroke="#e6e5d9"/>
+  <g fill="#dfe5d9" opacity=".82">
+    <circle cx="348" cy="66" r="2"/><circle cx="388" cy="66" r="2"/><circle cx="428" cy="66" r="2"/><circle cx="468" cy="66" r="2"/><circle cx="508" cy="66" r="2"/><circle cx="548" cy="66" r="2"/><circle cx="588" cy="66" r="2"/><circle cx="628" cy="66" r="2"/><circle cx="668" cy="66" r="2"/><circle cx="708" cy="66" r="2"/><circle cx="748" cy="66" r="2"/><circle cx="788" cy="66" r="2"/><circle cx="828" cy="66" r="2"/><circle cx="868" cy="66" r="2"/><circle cx="908" cy="66" r="2"/>
+    <circle cx="348" cy="106" r="2"/><circle cx="388" cy="106" r="2"/><circle cx="428" cy="106" r="2"/><circle cx="468" cy="106" r="2"/><circle cx="508" cy="106" r="2"/><circle cx="548" cy="106" r="2"/><circle cx="588" cy="106" r="2"/><circle cx="628" cy="106" r="2"/><circle cx="668" cy="106" r="2"/><circle cx="708" cy="106" r="2"/><circle cx="748" cy="106" r="2"/><circle cx="788" cy="106" r="2"/><circle cx="828" cy="106" r="2"/><circle cx="868" cy="106" r="2"/><circle cx="908" cy="106" r="2"/>
+    <circle cx="348" cy="146" r="2"/><circle cx="388" cy="146" r="2"/><circle cx="428" cy="146" r="2"/><circle cx="468" cy="146" r="2"/><circle cx="508" cy="146" r="2"/><circle cx="548" cy="146" r="2"/><circle cx="588" cy="146" r="2"/><circle cx="628" cy="146" r="2"/><circle cx="668" cy="146" r="2"/><circle cx="708" cy="146" r="2"/><circle cx="748" cy="146" r="2"/><circle cx="788" cy="146" r="2"/><circle cx="828" cy="146" r="2"/><circle cx="868" cy="146" r="2"/><circle cx="908" cy="146" r="2"/>
+    <circle cx="348" cy="186" r="2"/><circle cx="388" cy="186" r="2"/><circle cx="428" cy="186" r="2"/><circle cx="468" cy="186" r="2"/><circle cx="508" cy="186" r="2"/><circle cx="548" cy="186" r="2"/><circle cx="588" cy="186" r="2"/><circle cx="628" cy="186" r="2"/><circle cx="668" cy="186" r="2"/><circle cx="708" cy="186" r="2"/><circle cx="748" cy="186" r="2"/><circle cx="788" cy="186" r="2"/><circle cx="828" cy="186" r="2"/><circle cx="868" cy="186" r="2"/><circle cx="908" cy="186" r="2"/>
+    <circle cx="348" cy="226" r="2"/><circle cx="388" cy="226" r="2"/><circle cx="428" cy="226" r="2"/><circle cx="468" cy="226" r="2"/><circle cx="508" cy="226" r="2"/><circle cx="548" cy="226" r="2"/><circle cx="588" cy="226" r="2"/><circle cx="628" cy="226" r="2"/><circle cx="668" cy="226" r="2"/><circle cx="708" cy="226" r="2"/><circle cx="748" cy="226" r="2"/><circle cx="788" cy="226" r="2"/><circle cx="828" cy="226" r="2"/><circle cx="868" cy="226" r="2"/><circle cx="908" cy="226" r="2"/>
+  </g>
+  <path d="M360 185 C390 128 430 126 465 165 S530 212 565 165 S630 118 668 154 S730 199 760 152 S730 111 690 125" fill="none" stroke="#d8a49b" stroke-width="16" stroke-linecap="round" stroke-dasharray="2 22" opacity=".64"/>
+  <g filter="url(#shadow)">
+    <g fill="url(#body)" stroke="#fffaf4" stroke-width="3">
+      <circle cx="392" cy="144" r="10"><animateMotion dur="7s" begin="-6.3s" repeatCount="indefinite"><mpath href="#route"/></animateMotion></circle>
+      <circle cx="426" cy="137" r="10"><animateMotion dur="7s" begin="-5.9s" repeatCount="indefinite"><mpath href="#route"/></animateMotion></circle>
+      <circle cx="457" cy="157" r="10"><animateMotion dur="7s" begin="-5.5s" repeatCount="indefinite"><mpath href="#route"/></animateMotion></circle>
+      <circle cx="486" cy="181" r="10"><animateMotion dur="7s" begin="-5.1s" repeatCount="indefinite"><mpath href="#route"/></animateMotion></circle>
+      <circle cx="520" cy="194" r="10"><animateMotion dur="7s" begin="-4.7s" repeatCount="indefinite"><mpath href="#route"/></animateMotion></circle>
+      <circle cx="550" cy="180" r="10"><animateMotion dur="7s" begin="-4.3s" repeatCount="indefinite"><mpath href="#route"/></animateMotion></circle>
+      <circle cx="579" cy="148" r="10"><animateMotion dur="7s" begin="-3.9s" repeatCount="indefinite"><mpath href="#route"/></animateMotion></circle>
+    </g>
+    <circle cx="360" cy="185" r="15" fill="url(#head)" stroke="#fffaf4" stroke-width="4"><animateMotion dur="7s" repeatCount="indefinite"><mpath href="#route"/></animateMotion></circle>
+    <text x="360" y="190" text-anchor="middle" fill="#fffaf4" font-family="Georgia,serif" font-style="italic" font-size="15"><animateMotion dur="7s" repeatCount="indefinite"><mpath href="#route"/></animateMotion>d</text>
+  </g>
+  <g transform="translate(635 137)" filter="url(#shadow)">
+    <circle r="18" fill="#ad6673" stroke="#fff8ed" stroke-width="3"><animate attributeName="r" values="17;20;17" dur="1.8s" repeatCount="indefinite"/></circle>
+    <text y="6" text-anchor="middle" fill="#fff8e7" font-family="Georgia,serif" font-size="18">✦</text>
+  </g>
+  <g font-family="Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="1.6">
+    <text x="818" y="66" fill="#9c8d82">SCORE</text><text x="878" y="66" fill="#5b765f">07</text>
+    <text x="818" y="84" fill="#9c8d82">BEST</text><text x="878" y="84" fill="#5b765f">24</text>
+  </g>
+  <text x="809" y="239" fill="#98877d" font-family="Arial,sans-serif" font-size="9" letter-spacing="2">COLLECT · GLOW · GO AGAIN</text>
+</svg>

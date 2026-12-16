@@ -8,6 +8,12 @@
 
 *This original visual explains the design opportunity explored by the prototype. It is not an app screenshot, product research, or a claim that every shopper has the same needs.*
 
+## Dewdrop Dash — in motion
+
+![Animated preview of Dewdrop Dash: a dewdrop snake moving around a star charm](docs/visuals/dewdrop-dash-loop.svg)
+
+*This looping preview shows the game running. The controls and live score are in the storefront version.*
+
 ## The problem this prototype explores
 
 People shopping for beauty and everyday fashion may have to move between separate product pages to explore skincare, makeup, clothing and accessories. It can be difficult to find relevant options, compare sample shades, and narrow a large catalogue around personal preferences. Those extra steps can make a simple shopping choice feel uncertain.
