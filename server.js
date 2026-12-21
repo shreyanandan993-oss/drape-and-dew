@@ -1,6 +1,7 @@
 const http = require("node:http");
 const fs = require("node:fs/promises");
 const path = require("node:path");
+const { matchMarketProducts } = require("./data/market-guide.js");
 
 const ROOT = __dirname;
 const PORT = Number(process.env.PORT || 4173);
@@ -218,6 +219,8 @@ async function aiStyleResponse(userMessage, chatHistory = []) {
     return { mode: "guide", answer: "I can’t verify return, refund, cancellation, payment, or item-issue requests from this chat. Open the Help Centre and send the details to customer care so they can check your order." };
   }
   const { products } = await getCatalog();
+  const marketReply = matchMarketProducts(userMessage, products, messages);
+  if (marketReply) return { mode: "guide", ...marketReply };
   const localReply = localAssistantReply(userMessage, messages, products);
   if (!process.env.OPENAI_API_KEY) return { mode: "guide", ...localReply };
   const catalogSummary = products.slice(0, 100).map(product => ({

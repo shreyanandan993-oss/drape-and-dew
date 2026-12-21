@@ -141,7 +141,23 @@
               <button class="tryon-launch" data-action="open-tryon"><span aria-hidden="true">◉</span> Try shades live</button>
             </div>
             <div class="product-type-filters" aria-label="Browse product types">
-              <span>Shop by type</span>
+              <span>Women’s clothing</span>
+              <button class="filter-chip" type="button" data-quick-filter="t-shirt" data-quick-category="fashion">T-shirts</button>
+              <button class="filter-chip" type="button" data-quick-filter="dress" data-quick-category="fashion">Dresses</button>
+              <button class="filter-chip" type="button" data-quick-filter="kurta" data-quick-category="fashion">Kurtas</button>
+              <button class="filter-chip" type="button" data-quick-filter="kurti" data-quick-category="fashion">Kurtis</button>
+              <button class="filter-chip" type="button" data-quick-filter="kurta set" data-quick-category="fashion">Kurta sets</button>
+              <button class="filter-chip" type="button" data-quick-filter="jeans" data-quick-category="fashion">Jeans</button>
+              <button class="filter-chip" type="button" data-quick-filter="skirt" data-quick-category="fashion">Skirts</button>
+              <button class="filter-chip" type="button" data-quick-filter="saree" data-quick-category="fashion">Sarees</button>
+              <button class="filter-chip" type="button" data-quick-filter="co-ord" data-quick-category="fashion">Co-ords</button>
+              <button class="filter-chip" type="button" data-quick-filter="top" data-quick-category="fashion">Tops</button>
+            </div>
+            <div class="product-type-filters" aria-label="Browse beauty and accessories">
+              <span>Beauty &amp; accessories</span>
+              <button class="filter-chip" type="button" data-quick-filter="lipstick" data-quick-category="makeup">Lipsticks</button>
+              <button class="filter-chip" type="button" data-quick-filter="foundation" data-quick-category="makeup">Foundation</button>
+              <button class="filter-chip" type="button" data-quick-filter="concealer" data-quick-category="makeup">Concealer</button>
               <button class="filter-chip" type="button" data-quick-filter="mascara" data-quick-category="makeup">Mascara shades</button>
               <button class="filter-chip" type="button" data-quick-filter="cleanser" data-quick-category="skincare">Face wash</button>
               <button class="filter-chip" type="button" data-quick-filter="serum" data-quick-category="skincare">Serums</button>
@@ -150,13 +166,9 @@
               <button class="filter-chip" type="button" data-quick-filter="de-tan" data-quick-category="skincare">De-tan care</button>
               <button class="filter-chip" type="button" data-quick-filter="moisturizer" data-quick-category="skincare">Moisturizers</button>
               <button class="filter-chip" type="button" data-quick-filter="night cream" data-quick-category="skincare">Night creams</button>
-              <button class="filter-chip" type="button" data-quick-filter="t-shirt" data-quick-category="fashion">T-shirts</button>
-              <button class="filter-chip" type="button" data-quick-filter="top" data-quick-category="fashion">Women’s tops</button>
-              <button class="filter-chip" type="button" data-quick-filter="dress" data-quick-category="fashion">Dresses</button>
               <button class="filter-chip" type="button" data-quick-filter="bag" data-quick-category="accessories">Bags</button>
-              <button class="filter-chip" type="button" data-quick-filter="kurta" data-quick-category="fashion">Short kurtas &amp; Anarkali</button>
             </div>
-            <p class="market-disclaimer">Retail price snapshots checked 13–15 Dec 2026 at Nykaa and Myntra. Offers, sizes, sellers and stock can change; use each retailer link to check today’s price. Styles marked “sample price” have placeholder brands and estimated demo prices. Editorial fashion and beauty photos are illustrative and may not show the exact listed item. This demo store is not connected to retailer checkout.</p>
+            <p class="market-disclaimer">India edit featuring women’s clothing from Myntra and AJIO and beauty from Nykaa. Prices and sizes are snapshots and may change. Shade colours are approximate screen previews; check the retailer for current availability. Product visuals are illustrative. This demo is not connected to retailer checkout.</p>
             <div class="product-grid" id="productGrid" aria-live="polite"></div>
             <div class="empty-state" id="emptyState" hidden><span>✦</span><strong>No matches in this edit.</strong><p>Try another category or search something else.</p><button class="text-button" data-category="all">See all picks →</button></div>
             <div class="section-footnote"><span>✦</span> A growing edit, chosen with care. <button class="text-button" data-action="newsletter">Get first dibs <span>↗</span></button></div>
@@ -254,7 +266,7 @@
             <div class="tryon-shades" id="tryOnShades" aria-label="Available shades"></div>
             <label class="tryon-intensity" for="tryOnIntensity"><span>Preview strength</span><output id="tryOnIntensityValue" for="tryOnIntensity">32%</output><input id="tryOnIntensity" type="range" min="10" max="55" value="32" /></label>
             <button type="button" class="tryon-camera-button" id="tryOnCameraButton" data-tryon-camera>Start camera <span aria-hidden="true">↗</span></button>
-            <p class="tryon-privacy">These are sample shades, not live stock. Camera access starts only when you tap the button. The preview is processed in this browser; Drape &amp; Dew does not record or upload camera frames. Lighting and screens can affect shade appearance.</p>
+            <p class="tryon-privacy">Shade colours are approximate and availability varies. Camera access starts only when you tap the button. The preview is processed in this browser; Drape &amp; Dew does not record or upload camera frames. Lighting and screens can affect shade appearance.</p>
           </aside>
         </div>
       </section>
@@ -301,7 +313,7 @@
     <button class="assistant-launch" type="button" data-action="toggle-assistant" aria-expanded="false" aria-controls="assistantPanel"><span aria-hidden="true">✦</span><span>Ask Drape &amp; Dew</span></button>
     <section class="assistant-panel" id="assistantPanel" role="dialog" aria-modal="false" aria-labelledby="assistantTitle" hidden>
       <header class="assistant-header"><div class="assistant-avatar" aria-hidden="true">d</div><div><span class="section-overline">YOUR PERSONAL EDIT</span><h2 id="assistantTitle">Drape &amp; Dew style guide</h2><small id="assistantModeLabel">Personalized picks from your preferences</small></div><button class="close-button" type="button" data-action="close-assistant" aria-label="Close style guide">×</button></header>
-      <div class="assistant-messages" id="assistantMessages" aria-live="polite"><p class="assistant-bubble assistant-bubble--guide">Ask me about products, outfits, routines, budgets, returns or your order. For tailored skincare, share your skin type and main concern. Order status uses a private lookup form, so order details stay out of the AI chat.</p><div class="assistant-suggestions"><button type="button" data-assistant-prompt="I have sensitive skin and want help with dryness. What products could suit me?">Sensitive skin picks</button><button type="button" data-assistant-prompt="I have oily skin and want help with breakouts. Suggest skincare under ₹600.">Oily skin under ₹600</button><button type="button" data-assistant-prompt="Build a simple skincare routine under ₹1000">Routine under ₹1,000</button><button type="button" data-assistant-prompt="Where is my order?">Check my order</button><button type="button" data-assistant-prompt="How do I return a damaged item?">Returns &amp; item issues</button></div></div>
+      <div class="assistant-messages" id="assistantMessages" aria-live="polite"><p class="assistant-bubble assistant-bubble--guide">Ask me about lipstick colours, foundation or concealer depth and undertone, T-shirts, dresses, skincare or budgets. I’ll suggest picks from the India edit.</p><div class="assistant-suggestions"><button type="button" data-assistant-prompt="Show me nude lipsticks under ₹500">Nude lipsticks</button><button type="button" data-assistant-prompt="Find a medium warm foundation">Foundation shades</button><button type="button" data-assistant-prompt="Find a concealer for deep neutral skin">Concealer shades</button><button type="button" data-assistant-prompt="Show pink T-shirts under ₹500">Pink T-shirts</button><button type="button" data-assistant-prompt="Find a dress in size M under ₹800">Dresses under ₹800</button><button type="button" data-assistant-prompt="I have sensitive skin and want help with dryness. What products could suit me?">Sensitive skin picks</button><button type="button" data-assistant-prompt="Where is my order?">Check my order</button></div></div>
       <div class="assistant-recommendations" id="assistantRecommendations" hidden></div>
       <form class="assistant-order-form" id="assistantOrderForm" hidden>
         <label>Order number<input id="assistantOrderId" name="orderId" required maxlength="64" placeholder="e.g. DD-10482" autocomplete="off" /></label>
@@ -314,6 +326,7 @@
     </section>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <script src="data/products.js" defer></script>
+    <script src="data/market-guide.js" defer></script>
     <script src="app.js" defer></script>
     <script src="game.js" defer></script>
   </body>

@@ -845,6 +845,89 @@ const productCatalog = [
     "priceCheckedAt": "2026-12-15"
   }
 ];
+// Shade names follow the linked Indian retail listings. Colours are illustrative
+// screen swatches, and depth/undertone tags are approximate shopping guidance.
+const indianShadeEdits = {
+  "maybelline-creamy-matte": [
+    ["Nude Nuance", "#a76e60", "nude"], ["Touch of Spice", "#985467", "mauve"],
+    ["Dried Rose", "#ad6875", "rose"], ["Toasted Brown", "#805044", "brown"],
+    ["Rich Ruby", "#922b3e", "red"], ["Divine Wine", "#68283e", "wine"]
+  ],
+  "maybelline-matte-ink": [
+    ["Lover", "#a66170", "rose"], ["Pioneer", "#a52232", "red"],
+    ["Amazonian", "#9b5541", "brown"], ["Seductress", "#b17b6e", "nude"],
+    ["Voyager", "#742d48", "wine"]
+  ],
+  "lakme-powerplay": [
+    ["MP7 Blushing Nude", "#bd8178", "nude"], ["MP8 Rosy Sunday", "#b96b78", "rose"],
+    ["MM1 Mauve Matter", "#976074", "mauve"], ["MB2 Caramel Latte", "#9a6049", "brown"],
+    ["MR2 Red Coat", "#a82f36", "red"], ["MP6 Deep Wine", "#702d49", "wine"]
+  ],
+  "maybelline-fitme-foundation": [
+    ["115 Ivory", "#efd2b8", "fair", "neutral"], ["118 Light Beige", "#e4bf9d", "light", "neutral"],
+    ["128 Warm Nude", "#d6a47d", "medium", "warm"], ["220 Natural Beige", "#c58f68", "medium", "neutral"],
+    ["310 Sun Beige", "#ad774f", "tan", "warm"], ["332 Golden Caramel", "#97613c", "tan", "warm"],
+    ["340 Cappuccino", "#69432e", "deep", "neutral"]
+  ],
+  "maybelline-fitme-concealer": [
+    ["15 Fair", "#e9c5a8", "fair", "neutral"], ["10 Light", "#dfb690", "light", "neutral"],
+    ["20 Sand", "#cfa17b", "medium", "warm"], ["25 Medium", "#ba835e", "medium", "neutral"],
+    ["30 Honey", "#a77049", "tan", "warm"], ["40 Caramel", "#895534", "tan", "warm"],
+    ["50 Cafe", "#65402d", "deep", "neutral"]
+  ]
+};
+for (const product of productCatalog) {
+  const shades = indianShadeEdits[product.id];
+  if (shades) product.shades = shades.map(([name, color, family, undertone]) => ({ name, color, family, undertone }));
+}
+const foundationListing = productCatalog.find(product => product.id === "maybelline-fitme-foundation");
+foundationListing.price = 611;
+foundationListing.marketLink = "https://www.nykaa.com/maybelline-new-york-fit-me-matte-poreless-foundation/p/31074";
+foundationListing.badge = "FIT ME · SHADE EDIT";
+foundationListing.priceCheckedAt = "2026-12-21";
+const concealerListing = productCatalog.find(product => product.id === "maybelline-fitme-concealer");
+concealerListing.price = 599;
+concealerListing.originalPrice = 599;
+concealerListing.badge = "FIT ME · SHADE EDIT";
+concealerListing.priceCheckedAt = "2026-12-21";
+
+// Specific Myntra listings replace the earlier placeholder T-shirt and dress edit.
+const fashionListings = [
+  ["roadster-white-cotton-tee", "Women White Cotton T-shirt", "Roadster", "tshirt", 263, 599, "White", ["XS", "S", "M", "L", "XL", "XXL"], "https://www.myntra.com/tshirts/roadster/roadster-women-white-cotton-pure-cotton-t-shirt/2355195/buy"],
+  ["dillinger-pink-oversized-tee", "Dusty Pink Oversized Cotton T-shirt", "DILLINGER", "tshirt", 430, 599, "Dusty pink", ["XS", "S", "M", "L", "XL"], "https://www.myntra.com/tshirts/dillinger/dillinger-women-dusty-pink-solid-pure-cotton-oversized-t-shirt/19726944/buy"],
+  ["roadster-dusty-pink-tee", "Women Dusty Pink Cotton T-shirt", "Roadster", "tshirt", 181, 699, "Dusty pink", ["XS", "S", "M", "L", "XL", "XXL"], "https://www.myntra.com/tshirts/roadster/roadster-women-dusty-pink--cotton-t-shirt/16961920/buy"],
+  ["vishudh-floral-midi", "Cotton Floral Printed Midi Dress", "Vishudh", "dress", 459, 2299, "Floral print", ["S", "M", "L", "XL", "XXL"], "https://www.myntra.com/dress/vishudh/vishudh-women-cotton-floral-printed-midi-dress/32716153/buy"],
+  ["chemistry-cotton-midi", "Floral Print A-Line Cotton Midi Dress", "Chemistry", "dress", 399, 1950, "Floral print", ["XS", "S", "M", "L", "XL"], "https://www.myntra.com/dresses/chemistry/chemistry-floral-print-a-line-cotton-midi-dress/24923768/buy"],
+  ["aks-green-floral-midi", "Green Floral Cotton A-Line Midi Dress", "AKS", "dress", 736, 1999, "Green floral", ["S", "M", "L", "XL", "XXL"], "https://www.myntra.com/dresses/aks/aks-floral-printed-cotton-a-line-midi-dress/25652140/buy"]
+].map(([id, name, brand, visual, price, originalPrice, colour, sizes, marketLink]) => ({
+  id, name, brand, visual, price, originalPrice, colour, sizes, marketLink, illustrationOnly: true,
+  category: "fashion", badge: "MYNTRA · INDIA EDIT", priceCheckedAt: "2026-12-21",
+  description: `${colour} style from the Myntra India listing. Sizes and prices are snapshots; check the retailer for current availability.`
+}));
+for (let index = productCatalog.length - 1; index >= 0; index -= 1) {
+  if (["tshirt", "dress"].includes(productCatalog[index].visual)) productCatalog.splice(index, 1);
+}
+productCatalog.unshift(...fashionListings);
+const womensClothing = [
+  ["anouk-floral-straight-kurta", "Floral Printed Cotton Straight Kurta", "Anouk X fwd", "kurta", "kurta", 456, 1999, "Pink floral", ["S", "M", "L", "XL", "XXL", "3XL"], "Myntra", "https://www.myntra.com/kurtas/anouk/anouk-floral-printed-round-neck-pure-cotton-straight-kurta/27021078/buy"],
+  ["dmp-anarkali-kurti", "Floral Cotton Anarkali Short Kurti", "DMP FASHION", "short-kurta", "kurti", 374, 1999, "Green and blue", ["XS", "S", "M", "L", "XL", "XXL", "3XL"], "Myntra", "https://www.myntra.com/kurtis/dmpfashion/dmp-fashion-floral-printed-pure-cotton-anarkali-short-kurti/33340125/buy"],
+  ["roadster-straight-jeans", "Blue High-Rise Straight Fit Jeans", "Roadster", "jeans", "jeans", 813, 2199, "Blue", ["26", "28", "30", "32", "34", "36"], "Myntra", "https://www.myntra.com/jeans/roadster/roadster-women-blue-straight-fit-high-rise-stretchable-jeans/14954628/buy"],
+  ["street9-satin-skirt", "Black A-Line Satin Midi Skirt", "STREET 9", "skirt", "skirt", 590, 1799, "Black", ["26", "28", "30", "32", "34", "36"], "Myntra", "https://www.myntra.com/skirts/street9/street-9-a-line-midi-satin-skirt/34649131/buy"],
+  ["chemistry-pleated-skirt", "Red A-Line Pleated Maxi Skirt", "Chemistry", "skirt", "skirt", 649, 2299, "Red", ["28", "30", "32", "34"], "Myntra", "https://www.myntra.com/skirts/chemistry/chemistry-women-a-line-pleated-maxi-skirts/36738550/buy"],
+  ["vimcott-straight-kurta-set", "Pink Straight Kurta Set with Pants", "VIMCOTT", "kurta", "kurta-set", 560, 1599, "Pink", ["S", "M", "L", "XL", "XXL"], "AJIO", "https://www.ajio.com/vimcott-women-straight-kurta-set/p/704458023_pink"],
+  ["indie-picks-embroidered-coord", "Blue Embroidered 2-Piece Co-ord Set", "Indie Picks", "coord", "co-ord", 649, 1999, "Blue", ["XS", "S", "M", "L", "XL", "XXL"], "AJIO", "https://www.ajio.com/indie-picks-women-embroidered-2-piece-co-ord-set/p/704499785_blue"],
+  ["varanga-cotton-saree", "Beige Floral Printed Cotton Blend Saree", "Varanga", "saree", "saree", 980, 1999, "Beige floral", ["One size"], "AJIO", "https://www.ajio.com/varanga-varanga-women-beige-floral-digital-printed-cotton-saree-traditional-saree/p/700196762_beige"]
+].map(([id, name, brand, visual, styleType, price, originalPrice, colour, sizes, retailer, marketLink]) => ({
+  id, name, brand, visual, styleType, price, originalPrice, colour, sizes, marketLink, illustrationOnly: true,
+  category: "fashion", badge: `${retailer} · INDIA EDIT`, priceCheckedAt: "2026-12-21",
+  description: `${colour} women’s style from ${retailer}. Check the retailer for the current size chart, price and availability.`
+}));
+productCatalog.unshift(...womensClothing);
+const featuredIndiaIds = ["roadster-white-cotton-tee", "vishudh-floral-midi", "anouk-floral-straight-kurta", "roadster-straight-jeans", "vimcott-straight-kurta-set", "indie-picks-embroidered-coord", "maybelline-creamy-matte", "maybelline-fitme-foundation", "maybelline-fitme-concealer", "lakme-powerplay"];
+const featuredIndia = featuredIndiaIds.map(id => productCatalog.find(product => product.id === id));
+for (const product of featuredIndia) productCatalog.splice(productCatalog.indexOf(product), 1);
+productCatalog.unshift(...featuredIndia);
+
 const imageByVisual = {
   lipstick: [
     "https://images.unsplash.com/photo-1645961359170-c01fa306aa6b?auto=format&fit=crop&fm=jpg&q=82&w=1000",
@@ -888,7 +971,7 @@ const imageByVisual = {
 const imageIndexByVisual = new Map();
 for (const product of productCatalog) {
   const images = imageByVisual[product.visual] || [];
-  if (images.length) {
+  if (images.length && !product.illustrationOnly) {
     const imageIndex = imageIndexByVisual.get(product.visual) || 0;
     product.imageUrl = images[imageIndex % images.length];
     imageIndexByVisual.set(product.visual, imageIndex + 1);

@@ -1,6 +1,6 @@
 const money = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 });
 const fallbackProducts = window.MIRAE_PRODUCTS || [];
-const artTypes = new Set(["serum", "lipstick", "foundation", "concealer", "cream", "facewash", "palette", "bag", "backpack", "tote-bag", "shoulder-bag", "perfume", "sunnies", "top", "tshirt", "halter", "sleeveless", "tank-top", "long-sleeve-top", "fitted-top", "crop-top", "mascara", "mascara-brown", "mascara-dark-brown", "mascara-grey", "makeup", "kurta", "short-kurta", "anarkali", "dress"]);
+const artTypes = new Set(["serum", "lipstick", "foundation", "concealer", "cream", "facewash", "palette", "bag", "backpack", "tote-bag", "shoulder-bag", "perfume", "sunnies", "top", "tshirt", "halter", "sleeveless", "tank-top", "long-sleeve-top", "fitted-top", "crop-top", "mascara", "mascara-brown", "mascara-dark-brown", "mascara-grey", "makeup", "kurta", "short-kurta", "anarkali", "dress", "jeans", "skirt", "coord", "saree"]);
 const categoryLabels = { skincare: "Skin care", makeup: "Makeup", fashion: "Fashion", accessories: "Accessories", fragrance: "Fragrance" };
 const tryOnCatalog = {
   lipstick: {
@@ -36,7 +36,8 @@ const state = {
   drawer: null,
   wishlist: readStorage("mirae-wishlist", []),
   bag: readStorage("mirae-bag", []),
-  tryOn: { type: "lipstick", shadeIndex: 0, stream: null, landmarker: null, animationFrame: 0, lastVideoTime: -1, busy: false, generation: 0, hasFace: false, returnFocus: null },
+  options: {},
+  tryOn: { type: "lipstick", productId: null, shadeIndex: 0, stream: null, landmarker: null, animationFrame: 0, lastVideoTime: -1, busy: false, generation: 0, hasFace: false, returnFocus: null },
   integrations: { aiAvailable: false, supportAvailable: false, trackingAvailable: false },
   assistant: { busy: false, history: [], orderLookupBusy: false },
   customerCenterReturnFocus: null
@@ -107,7 +108,9 @@ function loadIntegrations() {
 function visualMarkup(product) {
   const visual = artTypes.has(product.visual) ? product.visual : product.category === "fashion" ? "top" : "serum";
   const label = product.shortLabel || product.brand || "Drape & Dew";
-  return `<div class="product-art product-art--${visual}" role="img" aria-label="3D-style ${escapeHtml(categoryLabels[product.category] || "beauty")} product illustration">
+  const colour = String(product.colour || "").toLowerCase();
+  const tone = colour.includes("pink") ? "#c98798" : colour.includes("green") ? "#6b9687" : colour.includes("blue") ? "#6786ad" : colour.includes("black") ? "#41414b" : colour.includes("red") ? "#b85d64" : colour.includes("beige") ? "#c3aa88" : colour.includes("white") ? "#e0ddd5" : "";
+  return `<div class="product-art product-art--${visual}" ${tone ? `style="--fabric-tone:${tone}"` : ""} role="img" aria-label="3D-style ${escapeHtml(categoryLabels[product.category] || "beauty")} product illustration">
     <span class="art-stage"></span><span class="art-model art-model--${visual}"></span>
     <span class="art-label">${escapeHtml(label)}<small>${escapeHtml(product.name.split(" ").slice(0, 2).join(" "))}</small></span>
   </div>`;
@@ -123,18 +126,20 @@ function productCard(product) {
       ${product.badge ? `<span class="product-badge">${escapeHtml(product.badge)}</span>` : ""}
       ${visualMarkup(product)}
       <img class="product-photo" src="${escapeHtml(image)}" alt="Illustrative ${escapeHtml(categoryLabels[product.category] || "product")} photo" ${image ? "" : "hidden"} loading="lazy" decoding="async" />
-      ${image ? `<span class="product-image-caption">VISUAL INSPIRATION</span>` : ""}
+      ${image || product.illustrationOnly ? `<span class="product-image-caption">${product.illustrationOnly ? "STYLE ILLUSTRATION" : "VISUAL INSPIRATION"}</span>` : ""}
       <button class="favorite-button ${saved ? "is-saved" : ""}" data-favorite="${escapeHtml(product.id)}" aria-label="${saved ? "Remove from" : "Save to"} your edit" aria-pressed="${saved}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 8.5c0 5.1-8.5 10.1-8.5 10.1S3.5 13.6 3.5 8.5A4.3 4.3 0 0 1 12 6a4.3 4.3 0 0 1 8.5 2.5Z"></path></svg></button>
     </div>
     <div class="product-info">
       <span class="product-brand">${escapeHtml(product.brand || "Drape & Dew Edit")}</span>
       <button class="product-name name-button" data-open-product="${escapeHtml(product.id)}">${escapeHtml(product.name)}</button>
-      <span class="product-category">${escapeHtml(categoryLabels[product.category] || "The Drape & Dew edit")}</span>
+      <span class="product-category">${escapeHtml(product.colour ? `Women’s clothing · ${product.colour}` : categoryLabels[product.category] || "The Drape & Dew edit")}</span>
       ${Number(product.rating) > 0 ? `<div class="product-rating"><span class="stars" aria-label="Rated ${Number(product.rating).toFixed(1)} out of 5">★★★★★</span><span>${Number(product.rating).toFixed(1)}</span>${Number(product.reviews) > 0 ? `<span>(${Number(product.reviews)})</span>` : ""}</div>` : ""}
       <div class="product-price-row"><span class="product-price">${money.format(Number(product.price || 0))}</span>${product.originalPrice > product.price ? `<span class="product-original">${money.format(Number(product.originalPrice))}</span><span class="product-discount">${discount}% off</span>` : ""}</div>
       ${marketLink ? `<a class="market-link" href="${escapeHtml(marketLink)}" target="_blank" rel="noopener noreferrer">Check retailer price <span aria-hidden="true">↗</span></a>` : ""}
-      <button class="add-button" data-add="${escapeHtml(product.id)}">Add to bag <span aria-hidden="true">＋</span></button>
-      ${["lipstick", "foundation", "concealer"].includes(product.visual) ? `<button class="tryon-card-link" data-action="open-tryon" data-tryon-product="${escapeHtml(product.visual)}">Try this shade live <span aria-hidden="true">↗</span></button>` : ""}
+      ${product.shades?.length || product.sizes?.length
+        ? `<button class="add-button" data-open-product="${escapeHtml(product.id)}">${product.shades?.length ? `Choose from ${product.shades.length} shades` : "Choose size"} <span aria-hidden="true">↗</span></button>`
+        : `<button class="add-button" data-add="${escapeHtml(product.id)}">Add to bag <span aria-hidden="true">＋</span></button>`}
+      ${["lipstick", "foundation", "concealer"].includes(product.visual) ? `<button class="tryon-card-link" data-action="open-tryon" data-tryon-product="${escapeHtml(product.visual)}" data-tryon-id="${escapeHtml(product.id)}">${product.shades?.length ? "Try a shade live" : "Explore sample shades"} <span aria-hidden="true">↗</span></button>` : ""}
     </div>
   </article>`;
 }
@@ -183,6 +188,11 @@ function renderCounts() {
 }
 
 function productById(id) { return state.products.find(product => product.id === id); }
+function productOptions(product) {
+  if (!state.options[product.id]) state.options[product.id] = { shade: 0, size: "" };
+  return state.options[product.id];
+}
+function bagKey(item) { return item.key || item.id; }
 
 function toast(message) {
   const element = $("#toast");
@@ -195,9 +205,19 @@ function toast(message) {
 function addToBag(id) {
   const product = productById(id);
   if (!product) return;
-  const existing = state.bag.find(item => item.id === id);
+  const options = state.options[id];
+  if ((product.shades?.length && !options) || (product.sizes?.length && !options?.size)) {
+    showProduct(id);
+    toast(product.sizes?.length ? "Choose a size first" : "Choose a shade first");
+    return;
+  }
+  const shade = product.shades?.[options?.shade ?? 0];
+  const size = options?.size || "";
+  const key = shade || size ? `${id}::${shade ? options.shade : ""}::${size}` : id;
+  const optionLabel = [shade?.name, size && `Size ${size}`].filter(Boolean).join(" · ");
+  const existing = state.bag.find(item => bagKey(item) === key);
   if (existing) existing.quantity += 1;
-  else state.bag.push({ id, quantity: 1 });
+  else state.bag.push({ id, key, optionLabel, quantity: 1 });
   saveStorage();
   renderCounts();
   toast(`${product.name} added to your bag`);
@@ -220,14 +240,14 @@ function toggleFavorite(id) {
   if (state.drawer === "wishlist") renderDrawer();
 }
 
-function drawerItem(product, quantity = 1, showQuantity = true) {
+function drawerItem(product, quantity = 1, showQuantity = true, itemKey = product.id, optionLabel = "") {
   const image = safeImageUrl(product.imageUrl);
   const lineTotal = Number(product.price || 0) * quantity;
   return `<article class="drawer-item">
     <div class="product-art-wrap">${visualMarkup(product)}<img class="product-photo" src="${escapeHtml(image)}" alt="" ${image ? "" : "hidden"} loading="lazy" decoding="async" /></div>
-    <div><span class="drawer-item-brand">${escapeHtml(product.brand || "Drape & Dew Edit")}</span><div class="drawer-item-name">${escapeHtml(product.name)}</div><span class="drawer-item-price">${money.format(product.price)} each${quantity > 1 ? ` · ${money.format(lineTotal)} total` : ""}</span>
-    ${showQuantity ? `<div class="quantity-control"><button aria-label="Decrease quantity" data-quantity="${escapeHtml(product.id)}" data-delta="-1">−</button><span>${quantity}</span><button aria-label="Increase quantity" data-quantity="${escapeHtml(product.id)}" data-delta="1">＋</button></div>` : `<button class="wishlist-quick-add" data-add="${escapeHtml(product.id)}">Add to bag ＋</button>`}</div>
-    <button class="remove-button" data-remove="${escapeHtml(product.id)}" data-list="${showQuantity ? "bag" : "wishlist"}">Remove</button>
+    <div><span class="drawer-item-brand">${escapeHtml(product.brand || "Drape & Dew Edit")}</span><div class="drawer-item-name">${escapeHtml(product.name)}</div>${optionLabel ? `<span class="drawer-item-brand">${escapeHtml(optionLabel)}</span>` : ""}<span class="drawer-item-price">${money.format(product.price)} each${quantity > 1 ? ` · ${money.format(lineTotal)} total` : ""}</span>
+    ${showQuantity ? `<div class="quantity-control"><button aria-label="Decrease quantity" data-quantity="${escapeHtml(itemKey)}" data-delta="-1">−</button><span>${quantity}</span><button aria-label="Increase quantity" data-quantity="${escapeHtml(itemKey)}" data-delta="1">＋</button></div>` : `<button class="wishlist-quick-add" data-add="${escapeHtml(product.id)}">Add to bag ＋</button>`}</div>
+    <button class="remove-button" data-remove="${escapeHtml(itemKey)}" data-list="${showQuantity ? "bag" : "wishlist"}">Remove</button>
   </article>`;
 }
 
@@ -238,7 +258,7 @@ function renderDrawer() {
   $("#drawerEyebrow").textContent = isWishlist ? "THE THINGS YOU LOVE" : "YOUR DRAPE & DEW EDIT";
   const entries = isWishlist
     ? state.wishlist.map(id => productById(id)).filter(Boolean)
-    : state.bag.map(item => ({ product: productById(item.id), quantity: item.quantity })).filter(item => item.product);
+    : state.bag.map(item => ({ product: productById(item.id), quantity: item.quantity, key: bagKey(item), optionLabel: item.optionLabel })).filter(item => item.product);
   if (!entries.length) {
     $("#drawerContent").innerHTML = `<div class="drawer-empty"><span>${isWishlist ? "♡" : "✦"}</span><strong>${isWishlist ? "A space for your favourites." : "Your bag is taking a breather."}</strong><p>${isWishlist ? "Tap a heart on anything that feels like you." : "Add a feel-good pick and it will show up here."}</p></div>`;
     $("#drawerFooter").innerHTML = `<button class="checkout-button" data-close>Explore the edit</button>`;
@@ -246,7 +266,7 @@ function renderDrawer() {
   }
   $("#drawerContent").innerHTML = isWishlist
     ? entries.map(product => drawerItem(product, 1, false)).join("")
-    : entries.map(item => drawerItem(item.product, item.quantity, true)).join("");
+    : entries.map(item => drawerItem(item.product, item.quantity, true, item.key, item.optionLabel)).join("");
   if (isWishlist) {
     $("#drawerFooter").innerHTML = `<div class="shipping-note">${entries.length} saved pick${entries.length === 1 ? "" : "s"} in your edit.</div><button class="checkout-button" data-close>Keep exploring</button>`;
   } else {
@@ -282,12 +302,19 @@ function closeLayers() {
   document.body.classList.remove("has-overlay");
 }
 
+function currentTryOnShades() {
+  const product = productById(state.tryOn.productId);
+  return product?.shades?.length ? product.shades : tryOnCatalog[state.tryOn.type].shades;
+}
+
 function renderTryOnControls() {
   const group = tryOnCatalog[state.tryOn.type];
-  const shade = group.shades[state.tryOn.shadeIndex] || group.shades[0];
-  $("#tryOnShadeTitle").textContent = group.title;
+  const shades = currentTryOnShades();
+  const shade = shades[state.tryOn.shadeIndex] || shades[0];
+  const product = productById(state.tryOn.productId);
+  $("#tryOnShadeTitle").textContent = product?.shades?.length ? product.name : group.title;
   $("#tryOnShadeName").textContent = shade.name;
-  $("#tryOnShades").innerHTML = group.shades.map((item, index) => `<button type="button" class="tryon-swatch ${index === state.tryOn.shadeIndex ? "is-selected" : ""}" data-tryon-shade="${index}" aria-label="${escapeHtml(item.name)}" aria-pressed="${index === state.tryOn.shadeIndex}" title="${escapeHtml(item.name)}"><span style="--swatch:${item.color}"></span></button>`).join("");
+  $("#tryOnShades").innerHTML = shades.map((item, index) => `<button type="button" class="tryon-swatch ${index === state.tryOn.shadeIndex ? "is-selected" : ""}" data-tryon-shade="${index}" aria-label="${escapeHtml(item.name)}" aria-pressed="${index === state.tryOn.shadeIndex}" title="${escapeHtml(item.name)}"><span style="--swatch:${escapeHtml(item.color)}"></span></button>`).join("");
   $$('[data-tryon-type]').forEach(button => button.setAttribute("aria-selected", String(button.dataset.tryonType === state.tryOn.type)));
 }
 
@@ -476,11 +503,20 @@ async function askAssistant(message) {
     const result = await response.json();
     if (response.ok && result.answer) answer = result.answer;
     if (response.ok && Array.isArray(result.productIds)) serverRecommendations = result.productIds.map(id => state.products.find(product => product.id === id)).filter(Boolean);
+    if (response.ok && result.shadeIndices) applySuggestedShades(result.shadeIndices);
     if (!response.ok && state.integrations.aiAvailable) $("#assistantModeLabel").textContent = "AI offline · using preference guide";
   } catch {
     if (state.integrations.aiAvailable) $("#assistantModeLabel").textContent = "AI offline · using preference guide";
   }
   wait.remove();
+  if (!answer) {
+    const marketReply = window.DrapeMarketGuide?.matchMarketProducts(cleanMessage, state.products, state.assistant.history);
+    if (marketReply) {
+      answer = marketReply.answer;
+      serverRecommendations = marketReply.productIds.map(id => productById(id)).filter(Boolean);
+      applySuggestedShades(marketReply.shadeIndices);
+    }
+  }
   const recommendations = localProductMatches(cleanMessage);
   if (!answer) {
     const skincareQuestion = /skin care|skincare|cleanser|face wash|moistur|sunscreen|toner|serum|under eye|de.tan|skin type/i.test(cleanMessage);
@@ -501,6 +537,13 @@ async function askAssistant(message) {
   state.assistant.history = state.assistant.history.slice(-8);
   state.assistant.busy = false;
   $("#assistantInput").focus();
+}
+
+function applySuggestedShades(indices) {
+  for (const [id, index] of Object.entries(indices || {})) {
+    const product = productById(id);
+    if (product?.shades?.[index]) productOptions(product).shade = index;
+  }
 }
 
 function showTrackingResult(result, failed = false) {
@@ -632,7 +675,7 @@ function traceLandmarkPath(context, landmarks, indices, width, height, close = t
 
 function drawTryOn(landmarks, context, width, height) {
   const group = state.tryOn.type;
-  const shade = tryOnCatalog[group].shades[state.tryOn.shadeIndex];
+  const shade = currentTryOnShades()[state.tryOn.shadeIndex];
   const strength = Number($("#tryOnIntensity").value) / 100;
   context.clearRect(0, 0, width, height);
   context.save();
@@ -704,18 +747,30 @@ function drawTryOnFrame() {
 function showProduct(id) {
   const product = productById(id);
   if (!product) return;
+  const options = productOptions(product);
   const image = safeImageUrl(product.imageUrl);
   const supportsTryOn = ["lipstick", "foundation", "concealer"].includes(product.visual);
   $("#modalBody").innerHTML = `<div class="modal-product-layout">
     <div class="product-art-wrap">${visualMarkup(product)}<img class="product-photo" src="${escapeHtml(image)}" alt="Illustrative product photo" ${image ? "" : "hidden"} />${image ? `<span class="product-image-caption">VISUAL INSPIRATION</span>` : ""}</div>
     <div class="modal-product-copy"><span class="section-overline">${escapeHtml(product.brand || "Drape & Dew Edit")} · ${escapeHtml(categoryLabels[product.category] || "Curated pick")}</span><h2 id="modalTitle">${escapeHtml(product.name)}</h2>${Number(product.rating) > 0 ? `<div class="product-rating"><span class="stars">★★★★★</span><span>${Number(product.rating).toFixed(1)}${Number(product.reviews) > 0 ? ` · ${Number(product.reviews)} reviews` : ""}</span></div>` : ""}<div class="modal-price">${money.format(product.price)}${product.originalPrice > product.price ? ` <span class="product-original">${money.format(product.originalPrice)}</span>` : ""}</div><p>${escapeHtml(product.description || "A feel-good favourite, chosen for the Drape & Dew edit.")}</p>${safeExternalUrl(product.marketLink) ? `<a class="market-link modal-market-link" href="${escapeHtml(safeExternalUrl(product.marketLink))}" target="_blank" rel="noopener noreferrer">Check live price and stock at retailer <span aria-hidden="true">↗</span></a>` : ""}${supportsTryOn ? `<button class="tryon-card-link modal-tryon-link" data-action="open-tryon" data-tryon-product="${escapeHtml(product.visual)}">Try this shade live <span aria-hidden="true">↗</span></button>` : ""}<button class="add-button" data-add="${escapeHtml(product.id)}">Add to bag <span>＋</span></button><button class="text-button modal-save" data-favorite="${escapeHtml(product.id)}">${state.wishlist.includes(product.id) ? "♥ Saved to your edit" : "♡ Save for later"}</button></div>
   </div>`;
+  const optionMarkup = [
+    product.shades?.length ? `<label class="product-option">Shade <span class="product-option-swatch" style="--swatch:${escapeHtml(product.shades[options.shade]?.color || "#888")}"></span><select data-product-shade="${escapeHtml(id)}">${product.shades.map((shade, index) => `<option value="${index}" ${index === options.shade ? "selected" : ""}>${escapeHtml(shade.name)}</option>`).join("")}</select></label><small class="product-option-note">Approximate swatch colours. Check shade availability at the retailer.</small>` : "",
+    product.sizes?.length ? `<label class="product-option">Size <select data-product-size="${escapeHtml(id)}"><option value="">Choose a size</option>${product.sizes.map(size => `<option value="${escapeHtml(size)}" ${size === options.size ? "selected" : ""}>${escapeHtml(size)}</option>`).join("")}</select></label><small class="product-option-note">Colour: ${escapeHtml(product.colour || "See retailer")} · Check the retailer’s size chart.</small>` : ""
+  ].join("");
+  if (optionMarkup) $(".modal-product-copy > p", $("#modalBody")).insertAdjacentHTML("afterend", `<div class="product-options">${optionMarkup}</div>`);
+  const previewButton = $(".modal-tryon-link", $("#modalBody"));
+  if (previewButton) previewButton.dataset.tryonId = id;
   $("#modalBackdrop").hidden = false;
   document.body.classList.add("has-overlay");
 }
 
 function setCategory(category) {
   state.category = category;
+  state.query = "";
+  $("#searchInput").value = "";
+  $("#catalogSearchInput").value = "";
+  $("#catalogSearchClear").hidden = true;
   const labels = { all: "Little things, big mood.", new: "Fresh in, just for you.", beauty: "Good skin, happy rituals.", makeup: "A little colour, a lot of you.", skincare: "Skin care, without the fuss.", fashion: "Easy pieces, excellent days.", accessories: "The finishing touches.", fragrance: "A scent of your own." };
   $("#productsHeading").innerHTML = `${escapeHtml(labels[category] || "Little things, big mood.").replace(/, /g, ", <em>").replace(/\.$/, "</em>")}`;
   $("#productsSubtitle").textContent = category === "all" ? "Your fresh picks for feeling like yourself." : `A considered edit of ${categoryLabels[category] || category} favourites.`;
@@ -751,10 +806,10 @@ document.addEventListener("click", event => {
   if (drawerButton) { openDrawer(drawerButton.dataset.openDrawer); return; }
   const quantityButton = event.target.closest("[data-quantity]");
   if (quantityButton) {
-    const item = state.bag.find(row => row.id === quantityButton.dataset.quantity);
+    const item = state.bag.find(row => bagKey(row) === quantityButton.dataset.quantity);
     if (item) {
       item.quantity += Number(quantityButton.dataset.delta);
-      if (item.quantity < 1) state.bag = state.bag.filter(row => row.id !== item.id);
+      if (item.quantity < 1) state.bag = state.bag.filter(row => bagKey(row) !== bagKey(item));
       saveStorage(); renderCounts(); renderDrawer();
     }
     return;
@@ -762,7 +817,7 @@ document.addEventListener("click", event => {
   const removeButton = event.target.closest("[data-remove]");
   if (removeButton) {
     if (removeButton.dataset.list === "wishlist") state.wishlist = state.wishlist.filter(id => id !== removeButton.dataset.remove);
-    else state.bag = state.bag.filter(item => item.id !== removeButton.dataset.remove);
+    else state.bag = state.bag.filter(item => bagKey(item) !== removeButton.dataset.remove);
     saveStorage(); renderCounts(); renderDrawer(); renderProducts(); return;
   }
   const action = event.target.closest("[data-action]")?.dataset.action;
@@ -774,6 +829,7 @@ document.addEventListener("click", event => {
   const tryOnTypeButton = event.target.closest("[data-tryon-type]");
   if (tryOnTypeButton) {
     state.tryOn.type = tryOnTypeButton.dataset.tryonType;
+    state.tryOn.productId = null;
     state.tryOn.shadeIndex = 0;
     renderTryOnControls();
     return;
@@ -781,6 +837,15 @@ document.addEventListener("click", event => {
   const tryOnShadeButton = event.target.closest("[data-tryon-shade]");
   if (tryOnShadeButton) {
     state.tryOn.shadeIndex = Number(tryOnShadeButton.dataset.tryonShade);
+    const product = productById(state.tryOn.productId);
+    if (product?.shades?.length) {
+      productOptions(product).shade = state.tryOn.shadeIndex;
+      const select = $("[data-product-shade]");
+      if (select?.dataset.productShade === product.id) {
+        select.value = String(state.tryOn.shadeIndex);
+        $(".product-option-swatch").style.setProperty("--swatch", product.shades[state.tryOn.shadeIndex].color);
+      }
+    }
     renderTryOnControls();
     return;
   }
@@ -793,7 +858,12 @@ document.addEventListener("click", event => {
   if (action === "shop-beauty") { setCategory("beauty"); return; }
   if (action === "open-tryon") {
     const tryOnProduct = event.target.closest("[data-tryon-product]");
-    if (tryOnProduct) { state.tryOn.type = tryOnProduct.dataset.tryonProduct; state.tryOn.shadeIndex = 0; }
+    state.tryOn.productId = tryOnProduct?.dataset.tryonId || null;
+    if (tryOnProduct) {
+      state.tryOn.type = tryOnProduct.dataset.tryonProduct;
+      const product = productById(state.tryOn.productId);
+      state.tryOn.shadeIndex = product ? productOptions(product).shade : 0;
+    } else state.tryOn.shadeIndex = 0;
     openTryOn();
     return;
   }
@@ -828,6 +898,22 @@ document.addEventListener("error", event => {
   }
 }, true);
 $("#sortSelect").addEventListener("change", event => { state.sort = event.target.value; renderProducts(); });
+document.addEventListener("change", event => {
+  const shadeSelect = event.target.closest("[data-product-shade]");
+  const sizeSelect = event.target.closest("[data-product-size]");
+  if (shadeSelect) {
+    const product = productById(shadeSelect.dataset.productShade);
+    const index = Number(shadeSelect.value);
+    if (product?.shades?.[index]) {
+      productOptions(product).shade = index;
+      $(".product-option-swatch").style.setProperty("--swatch", product.shades[index].color);
+    }
+  }
+  if (sizeSelect) {
+    const product = productById(sizeSelect.dataset.productSize);
+    if (product && (!sizeSelect.value || product.sizes.includes(sizeSelect.value))) productOptions(product).size = sizeSelect.value;
+  }
+});
 $("#overlay").addEventListener("click", closeLayers);
 $("#modalBackdrop").addEventListener("click", event => { if (event.target === event.currentTarget) closeLayers(); });
 $("#tryOnBackdrop").addEventListener("click", event => { if (event.target === event.currentTarget) closeTryOn(); });

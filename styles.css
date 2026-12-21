@@ -773,3 +773,26 @@ main { max-width: 1430px; padding: 0 4.3% 45px; margin: 0 auto; }
 @media (prefers-reduced-motion: reduce) {
   .game-action-button,.game-pad button {transition:none;}
 }
+
+/* India edit product options */
+.product-options {display:grid;gap:7px;margin:15px 0;}
+.product-option {display:flex;align-items:center;gap:9px;color:#654b50;font:700 11px "DM Sans",sans-serif;}
+.product-option select {min-width:0;max-width:100%;padding:8px 10px;border:1px solid #e2d3c9;border-radius:7px;background:#fffdfa;color:#46383a;font:500 12px "DM Sans",sans-serif;}
+.product-option-swatch {width:21px;height:21px;border:1px solid #d9c9bd;border-radius:50%;background:var(--swatch);flex:none;}
+.product-option-note {color:#776d66;font:400 11px/1.5 "DM Sans",sans-serif;}
+
+/* Women's clothing illustrations */
+.product-art[style*="--fabric-tone"] .art-model--tshirt,
+.product-art[style*="--fabric-tone"] .art-model--dress,
+.product-art[style*="--fabric-tone"] .art-model--kurta,
+.product-art[style*="--fabric-tone"] .art-model--short-kurta {
+  background:linear-gradient(120deg,rgba(255,255,255,.48),transparent 44%,rgba(42,30,43,.25)),var(--fabric-tone);
+}
+.art-model--jeans {width:68px;height:130px;background:linear-gradient(110deg,#8da5c2,#526d91 57%,#344d70);clip-path:polygon(11% 0,89% 0,96% 22%,89% 100%,57% 100%,50% 35%,43% 100%,11% 100%,4% 22%);}
+.art-model--jeans::before {content:"";position:absolute;top:8px;left:8px;right:8px;height:2px;background:#b5c1d2;box-shadow:0 4px 0 rgba(255,255,255,.2);}
+.art-model--skirt {width:100px;height:100px;background:linear-gradient(115deg,rgba(255,255,255,.26),transparent 48%,rgba(0,0,0,.25)),var(--fabric-tone,#696575);clip-path:polygon(27% 0,73% 0,100% 100%,0 100%);}
+.art-model--skirt::before {content:"";position:absolute;inset:10px 0 0;background:repeating-linear-gradient(90deg,transparent 0 9px,rgba(255,255,255,.15) 10px 11px);}
+.art-model--saree {width:95px;height:133px;background:linear-gradient(125deg,#e1cfaf 5%,var(--fabric-tone,#c3ad8e) 43%,#9e876b 95%);clip-path:polygon(32% 0,72% 3%,87% 12%,72% 40%,91% 100%,13% 100%,26% 41%,17% 17%);}
+.art-model--saree::before {content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.45) 31%,transparent 45%,rgba(113,88,59,.24) 47%,transparent 59%);}
+.art-model--coord {width:84px;height:132px;background:linear-gradient(115deg,rgba(255,255,255,.35),transparent 50%,rgba(26,39,58,.28)),var(--fabric-tone,#6786ad);clip-path:polygon(29% 0,43% 5%,57% 5%,71% 0,95% 12%,82% 30%,72% 23%,76% 44%,24% 44%,28% 23%,18% 30%,5% 12%,29% 0,30% 49%,70% 49%,76% 100%,55% 100%,50% 65%,45% 100%,24% 100%);}
+.product-art--jeans .art-label,.product-art--skirt .art-label,.product-art--saree .art-label,.product-art--coord .art-label {display:none;}
