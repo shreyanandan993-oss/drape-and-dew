@@ -168,7 +168,17 @@
               <button class="filter-chip" type="button" data-quick-filter="night cream" data-quick-category="skincare">Night creams</button>
               <button class="filter-chip" type="button" data-quick-filter="bag" data-quick-category="accessories">Bags</button>
             </div>
-            <p class="market-disclaimer">India edit featuring women’s clothing from Myntra and AJIO and beauty from Nykaa. Prices and sizes are snapshots and may change. Shade colours are approximate screen previews; check the retailer for current availability. Product visuals are illustrative. This demo is not connected to retailer checkout.</p>
+            <div class="fashion-filters" id="fashionFilters" hidden aria-label="Refine women’s clothing">
+              <span class="fashion-filters-title">Refine clothing</span>
+              <label>Colour <select data-fashion-filter="colour"><option value="">All colours</option></select></label>
+              <label>Sleeves <select data-fashion-filter="sleeveLength"><option value="">All sleeves</option></select></label>
+              <label>Neckline <select data-fashion-filter="neckline"><option value="">All necklines</option></select></label>
+              <label>Sleeve style <select data-fashion-filter="sleeveStyle"><option value="">All sleeve styles</option></select></label>
+              <label>Design <select data-fashion-filter="silhouette"><option value="">All designs</option></select></label>
+              <label>Pattern <select data-fashion-filter="pattern"><option value="">All patterns</option></select></label>
+              <button type="button" class="text-button" data-reset-fashion>Clear filters</button>
+            </div>
+            <p class="market-disclaimer">India edit featuring women’s clothing from Myntra and AJIO and beauty from Nykaa. Prices and sizes are snapshots and may change. Shade colours are approximate screen previews; check the retailer for current availability. Photos are labelled as product or style references. This demo is not connected to retailer checkout.</p>
             <div class="product-grid" id="productGrid" aria-live="polite"></div>
             <div class="empty-state" id="emptyState" hidden><span>✦</span><strong>No matches in this edit.</strong><p>Try another category or search something else.</p><button class="text-button" data-category="all">See all picks →</button></div>
             <div class="section-footnote"><span>✦</span> A growing edit, chosen with care. <button class="text-button" data-action="newsletter">Get first dibs <span>↗</span></button></div>

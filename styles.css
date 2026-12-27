@@ -802,3 +802,11 @@ main { max-width: 1430px; padding: 0 4.3% 45px; margin: 0 auto; }
 .product-photo--packshot { object-fit:contain; background:#f8f6f3; }
 .photo-source { color:#766d67; font-size:12px; line-height:1.5; }
 .photo-source a { color:#864b59; text-decoration:underline; }
+
+/* Women’s clothing refinements */
+.fashion-filters:not([hidden]) { display:flex; flex-wrap:wrap; align-items:end; gap:10px 14px; padding:14px 0; }
+.fashion-filters-title { font-weight:700; font-size:12px; color:var(--plum); align-self:center; }
+.fashion-filters label { display:grid; gap:4px; font-size:11px; color:#71625d; }
+.fashion-filters select { max-width:180px; min-height:34px; padding:5px 10px; border:1px solid #ddcec5; border-radius:8px; background:#fffdfa; color:#493b37; font:inherit; font-size:12px; }
+.fashion-filters .text-button { min-height:34px; }
+.product-style-details { display:block; color:#75655d; font-size:11px; line-height:1.5; margin:2px 0 6px; }

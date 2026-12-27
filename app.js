@@ -33,6 +33,7 @@ const state = {
   category: "all",
   query: "",
   sort: "featured",
+  fashionFilters: {},
   drawer: null,
   wishlist: readStorage("mirae-wishlist", []),
   bag: readStorage("mirae-bag", []),
@@ -144,6 +145,7 @@ function productCard(product) {
       <span class="product-brand">${escapeHtml(product.brand || "Drape & Dew Edit")}</span>
       <button class="product-name name-button" data-open-product="${escapeHtml(product.id)}">${escapeHtml(product.name)}</button>
       <span class="product-category">${escapeHtml(product.colour ? `Women’s clothing · ${product.colour}` : categoryLabels[product.category] || "The Drape & Dew edit")}</span>
+      ${product.category === "fashion" && product.sleeveLength ? `<span class="product-style-details">${escapeHtml([product.sleeveLength, product.sleeveStyle, product.neckline, product.pattern].filter(Boolean).join(" · "))}</span>` : ""}
       ${Number(product.rating) > 0 ? `<div class="product-rating"><span class="stars" aria-label="Rated ${Number(product.rating).toFixed(1)} out of 5">★★★★★</span><span>${Number(product.rating).toFixed(1)}</span>${Number(product.reviews) > 0 ? `<span>(${Number(product.reviews)})</span>` : ""}</div>` : ""}
       <div class="product-price-row"><span class="product-price">${money.format(Number(product.price || 0))}</span>${product.originalPrice > product.price ? `<span class="product-original">${money.format(Number(product.originalPrice))}</span><span class="product-discount">${discount}% off</span>` : ""}</div>
       ${marketLink ? `<a class="market-link" href="${escapeHtml(marketLink)}" target="_blank" rel="noopener noreferrer">Check retailer price <span aria-hidden="true">↗</span></a>` : ""}
@@ -162,10 +164,33 @@ function categoryMatches(product, filter) {
   return product.category === filter;
 }
 
+function fashionFilterMatches(product, filters) {
+  return Object.entries(filters).every(([key, value]) => !value || product[key] === value);
+}
+
+function renderFashionFilters() {
+  const panel = $("#fashionFilters");
+  panel.hidden = state.category !== "fashion";
+  if (panel.hidden) return;
+  $$("[data-fashion-filter]", panel).forEach(select => {
+    const key = select.dataset.fashionFilter;
+    const values = [...new Set(state.products.filter(p => p.category === "fashion")
+      .map(p => p[key]).filter(value => value && value !== "Not specified"))].sort((a, b) => a.localeCompare(b));
+    const signature = JSON.stringify(values);
+    if (select.dataset.values !== signature) {
+      while (select.options.length > 1) select.remove(1);
+      values.forEach(value => select.add(new Option(value, value)));
+      select.dataset.values = signature;
+    }
+    select.value = state.fashionFilters[key] || "";
+  });
+}
+
 function visibleProducts() {
   let results = state.products.filter(product => categoryMatches(product, state.category));
+  if (state.category === "fashion") results = results.filter(product => fashionFilterMatches(product, state.fashionFilters));
   const term = state.query.trim().toLowerCase();
-  if (term) results = results.filter(product => `${product.name} ${product.brand} ${product.category}`.toLowerCase().includes(term));
+  if (term) results = results.filter(product => [product.name, product.brand, product.category, product.colour, product.sleeveLength, product.sleeveStyle, product.silhouette, product.neckline, product.pattern].filter(Boolean).join(" ").toLowerCase().includes(term));
   if (state.sort === "price-low") results.sort((a, b) => a.price - b.price);
   if (state.sort === "price-high") results.sort((a, b) => b.price - a.price);
   if (state.sort === "rating") results.sort((a, b) => b.rating - a.rating);
@@ -173,6 +198,7 @@ function visibleProducts() {
 }
 
 function renderProducts() {
+  renderFashionFilters();
   const products = visibleProducts();
   $("#productGrid").innerHTML = products.map(productCard).join("");
   $("#emptyState").hidden = products.length > 0;
@@ -779,6 +805,7 @@ function showProduct(id) {
 
 function setCategory(category) {
   state.category = category;
+  state.fashionFilters = {};
   state.query = "";
   $("#searchInput").value = "";
   $("#catalogSearchInput").value = "";
@@ -800,6 +827,11 @@ function setSearchQuery(value, source) {
 }
 
 document.addEventListener("click", event => {
+  if (event.target.closest("[data-reset-fashion]")) {
+    state.fashionFilters = {};
+    renderProducts();
+    return;
+  }
   const quickFilter = event.target.closest("[data-quick-filter]");
   if (quickFilter) {
     setCategory(quickFilter.dataset.quickCategory);
@@ -911,6 +943,12 @@ document.addEventListener("error", event => {
 }, true);
 $("#sortSelect").addEventListener("change", event => { state.sort = event.target.value; renderProducts(); });
 document.addEventListener("change", event => {
+  const fashionSelect = event.target.closest("[data-fashion-filter]");
+  if (fashionSelect) {
+    state.fashionFilters[fashionSelect.dataset.fashionFilter] = fashionSelect.value;
+    renderProducts();
+    return;
+  }
   const shadeSelect = event.target.closest("[data-product-shade]");
   const sizeSelect = event.target.closest("[data-product-size]");
   if (shadeSelect) {

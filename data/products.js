@@ -930,6 +930,812 @@ productCatalog.unshift(...featuredIndia);
 
 // Product-specific photos are bundled so the catalog also works without retailer hotlinks.
 // Style references are identified separately from photos of the listed product.
+// Additional women’s styles from individual Myntra listings.
+productCatalog.push(...[
+  {
+    "id": "myntra-49619550",
+    "name": "NEUDIS Striped Puff Sleeve A-Line Dress",
+    "brand": "NEUDIS",
+    "category": "fashion",
+    "price": 799,
+    "originalPrice": 2397,
+    "badge": "MYNTRA · INDIA EDIT",
+    "visual": "dress",
+    "styleType": "dress",
+    "colour": "Blue",
+    "sleeveLength": "Long sleeve",
+    "neckline": "V-Neck",
+    "pattern": "Striped",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "marketLink": "https://www.myntra.com/dresses/neudis/neudis-striped-puff-sleeve-a-line-dress/49619550/buy",
+    "description": "NEUDIS Striped Puff Sleeve A-Line Dress. Long sleeve, V-Neck, Blue. Check Myntra for current price and availability.",
+    "priceCheckedAt": "2026-12-27",
+    "sleeveStyle": "Puff Sleeves",
+    "silhouette": "A-Line"
+  },
+  {
+    "id": "myntra-30984175",
+    "name": "SAFFE Women's Textured Full Sleeve V-Neck Bodycon Body Fitted Midi Dress",
+    "brand": "SAFFE",
+    "category": "fashion",
+    "price": 839,
+    "originalPrice": 3499,
+    "badge": "MYNTRA · INDIA EDIT",
+    "visual": "dress",
+    "styleType": "dress",
+    "colour": "Maroon",
+    "sleeveLength": "Long sleeve",
+    "neckline": "V-Neck",
+    "pattern": "Solid",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "marketLink": "https://www.myntra.com/dresses/saffe/saffe-womens-textured-full-sleeve-v-neck-bodycon-body-fitted-midi-dress/30984175/buy",
+    "description": "SAFFE Women's Textured Full Sleeve V-Neck Bodycon Body Fitted Midi Dress. Long sleeve, V-Neck, Maroon. Check Myntra for current price and availability.",
+    "priceCheckedAt": "2026-12-27",
+    "sleeveStyle": "Regular Sleeves",
+    "silhouette": "Bodycon"
+  },
+  {
+    "id": "myntra-21731532",
+    "name": "Styli Floral Printed V-Neck Maxi Wrap Dress",
+    "brand": "Styli",
+    "category": "fashion",
+    "price": 1099,
+    "originalPrice": 1249,
+    "badge": "MYNTRA · INDIA EDIT",
+    "visual": "dress",
+    "styleType": "dress",
+    "colour": "Black",
+    "sleeveLength": "Short sleeve",
+    "neckline": "V-Neck",
+    "pattern": "Floral",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "marketLink": "https://www.myntra.com/dresses/styli/styli-floral-printed-v-neck-maxi-wrap-dress/21731532/buy",
+    "description": "Styli Floral Printed V-Neck Maxi Wrap Dress. Short sleeve, V-Neck, Black. Check Myntra for current price and availability.",
+    "priceCheckedAt": "2026-12-27",
+    "sleeveStyle": "Puff Sleeves",
+    "silhouette": "Wrap"
+  },
+  {
+    "id": "myntra-32616540",
+    "name": "CORSICA Women Floral Printed Shoulder Straps Backless Fit & Flare Mini Dress",
+    "brand": "CORSICA",
+    "category": "fashion",
+    "price": 594,
+    "originalPrice": 1999,
+    "badge": "MYNTRA · INDIA EDIT",
+    "visual": "dress",
+    "styleType": "dress",
+    "colour": "Blue",
+    "sleeveLength": "Sleeveless",
+    "neckline": "Shoulder Straps",
+    "pattern": "Floral",
+    "sizes": [
+      "XS",
+      "S",
+      "M"
+    ],
+    "marketLink": "https://www.myntra.com/dresses/corsica/corsica-women-floral-printed-shoulder-straps-backless-fit--flare-mini-dress/32616540/buy",
+    "description": "CORSICA Women Floral Printed Shoulder Straps Backless Fit & Flare Mini Dress. Sleeveless, Shoulder Straps, Blue. Check Myntra for current price and availability.",
+    "priceCheckedAt": "2026-12-27",
+    "sleeveStyle": "Shoulder Straps",
+    "silhouette": "Fit and Flare"
+  },
+  {
+    "id": "myntra-41720942",
+    "name": "SOFTEN Women Black Cotton Denim Button-Down Midi Shirt Dress",
+    "brand": "SOFTEN",
+    "category": "fashion",
+    "price": 792,
+    "originalPrice": 1599,
+    "badge": "MYNTRA · INDIA EDIT",
+    "visual": "dress",
+    "styleType": "dress",
+    "colour": "Black",
+    "sleeveLength": "Short sleeve",
+    "neckline": "Shirt Collar",
+    "pattern": "Solid",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "marketLink": "https://www.myntra.com/dresses/soften/soften-women-black-cotton-denim-button-down-midi-shirt-dress/41720942/buy",
+    "description": "SOFTEN Women Black Cotton Denim Button-Down Midi Shirt Dress. Short sleeve, Shirt Collar, Black. Check Myntra for current price and availability.",
+    "priceCheckedAt": "2026-12-27",
+    "sleeveStyle": "Puff Sleeves",
+    "silhouette": "Shirt"
+  },
+  {
+    "id": "myntra-46286412",
+    "name": "JENKRA Puff Sleeve Velvet A-Line Midi Dress",
+    "brand": "JENKRA",
+    "category": "fashion",
+    "price": 461,
+    "originalPrice": 1849,
+    "badge": "MYNTRA · INDIA EDIT",
+    "visual": "dress",
+    "styleType": "dress",
+    "colour": "Black",
+    "sleeveLength": "Three-quarter sleeve",
+    "neckline": "Square Neck",
+    "pattern": "Solid",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "3XL"
+    ],
+    "marketLink": "https://www.myntra.com/dresses/jenkra/jenkra-puff-sleeve-velvet-a-line-midi-dress/46286412/buy",
+    "description": "JENKRA Puff Sleeve Velvet A-Line Midi Dress. Three-quarter sleeve, Square Neck, Black. Check Myntra for current price and availability.",
+    "priceCheckedAt": "2026-12-27",
+    "sleeveStyle": "Puff Sleeves",
+    "silhouette": "A-Line"
+  },
+  {
+    "id": "myntra-48984156",
+    "name": "Vanasutra Floral Print A-Line Maxi Dress",
+    "brand": "Vanasutra",
+    "category": "fashion",
+    "price": 488,
+    "originalPrice": 2999,
+    "badge": "MYNTRA · INDIA EDIT",
+    "visual": "dress",
+    "styleType": "dress",
+    "colour": "Pink",
+    "sleeveLength": "Sleeveless",
+    "neckline": "V-Neck",
+    "pattern": "Floral",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "3XL"
+    ],
+    "marketLink": "https://www.myntra.com/dresses/vanasutra/vanasutra-floral-print-a-line-maxi-dress/48984156/buy",
+    "description": "Vanasutra Floral Print A-Line Maxi Dress. Sleeveless, V-Neck, Pink. Check Myntra for current price and availability.",
+    "priceCheckedAt": "2026-12-27",
+    "sleeveStyle": "No Sleeves",
+    "silhouette": "A-Line"
+  },
+  {
+    "id": "myntra-39693030",
+    "name": "NEUDIS Floral Print A-Line Midi Dress",
+    "brand": "NEUDIS",
+    "category": "fashion",
+    "price": 604,
+    "originalPrice": 3999,
+    "badge": "MYNTRA · INDIA EDIT",
+    "visual": "dress",
+    "styleType": "dress",
+    "colour": "Black",
+    "sleeveLength": "Sleeveless",
+    "neckline": "Round Neck",
+    "pattern": "Floral",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "3XL",
+      "4XL",
+      "5XL",
+      "6XL"
+    ],
+    "marketLink": "https://www.myntra.com/dresses/neudis/neudis-floral-print-a-line-midi-dress/39693030/buy",
+    "description": "NEUDIS Floral Print A-Line Midi Dress. Sleeveless, Round Neck, Black. Check Myntra for current price and availability.",
+    "priceCheckedAt": "2026-12-27",
+    "sleeveStyle": "No Sleeves",
+    "silhouette": "A-Line"
+  },
+  {
+    "id": "myntra-49616490",
+    "name": "KAMLA FABTEX Floral Print Puff Sleeve A-Line Midi Dress",
+    "brand": "KAMLA FABTEX",
+    "category": "fashion",
+    "price": 499,
+    "originalPrice": 999,
+    "badge": "MYNTRA · INDIA EDIT",
+    "visual": "dress",
+    "styleType": "dress",
+    "colour": "Yellow",
+    "sleeveLength": "Three-quarter sleeve",
+    "neckline": "Round Neck",
+    "pattern": "Floral",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "3XL"
+    ],
+    "marketLink": "https://www.myntra.com/dresses/kamla+fabtex/kamla-fabtex-floral-print-puff-sleeve-a-line-midi-dress/49616490/buy",
+    "description": "KAMLA FABTEX Floral Print Puff Sleeve A-Line Midi Dress. Three-quarter sleeve, Round Neck, Yellow. Check Myntra for current price and availability.",
+    "priceCheckedAt": "2026-12-27",
+    "sleeveStyle": "Puff Sleeves",
+    "silhouette": "A-Line"
+  },
+  {
+    "id": "myntra-38625404",
+    "name": "AADVIKA Women Rust Solid Midi Dress",
+    "brand": "AADVIKA",
+    "category": "fashion",
+    "price": 601,
+    "originalPrice": 1399,
+    "badge": "MYNTRA · INDIA EDIT",
+    "visual": "dress",
+    "styleType": "dress",
+    "colour": "Orange",
+    "sleeveLength": "Short sleeve",
+    "neckline": "Shirt Collar",
+    "pattern": "Solid",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "marketLink": "https://www.myntra.com/dresses/aadvika/aadvika-women-rust-solid-midi-dress/38625404/buy",
+    "description": "AADVIKA Women Rust Solid Midi Dress. Short sleeve, Shirt Collar, Orange. Check Myntra for current price and availability.",
+    "priceCheckedAt": "2026-12-27",
+    "sleeveStyle": "Regular Sleeves",
+    "silhouette": "Shirt"
+  },
+  {
+    "id": "myntra-46925425",
+    "name": "HERE&NOW Polka Dot Print Halter Neck Ruffles Top",
+    "brand": "HERE&NOW",
+    "category": "fashion",
+    "price": 917,
+    "originalPrice": 1799,
+    "badge": "MYNTRA · INDIA EDIT",
+    "visual": "top",
+    "styleType": "top",
+    "colour": "Red",
+    "sleeveLength": "Sleeveless",
+    "neckline": "Halter Neck",
+    "pattern": "Polka Dots",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "marketLink": "https://www.myntra.com/tops/here%26now/herenow-polka-dot-print-halter-neck-ruffles-top/46925425/buy",
+    "description": "HERE&NOW Polka Dot Print Halter Neck Ruffles Top. Sleeveless, Halter Neck, Red. Check Myntra for current price and availability.",
+    "priceCheckedAt": "2026-12-27",
+    "sleeveStyle": "No Sleeves"
+  },
+  {
+    "id": "myntra-31673225",
+    "name": "glitchez Flare Sleeves Textured Crop Bardot Top",
+    "brand": "glitchez",
+    "category": "fashion",
+    "price": 494,
+    "originalPrice": 1099,
+    "badge": "MYNTRA · INDIA EDIT",
+    "visual": "top",
+    "styleType": "top",
+    "colour": "Pink",
+    "sleeveLength": "Long sleeve",
+    "neckline": "Off-Shoulder",
+    "pattern": "Textured",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "marketLink": "https://www.myntra.com/tops/glitchez/glitchez-flare-sleeves-textured-crop-bardot-top/31673225/buy",
+    "description": "glitchez Flare Sleeves Textured Crop Bardot Top. Long sleeve, Off-Shoulder, Pink. Check Myntra for current price and availability.",
+    "priceCheckedAt": "2026-12-27",
+    "sleeveStyle": "Flared Sleeves",
+    "silhouette": "Bardot"
+  },
+  {
+    "id": "myntra-45552602",
+    "name": "SATHRAY Puff Sleeve Smocked Cotton Blend Peplum Top",
+    "brand": "SATHRAY",
+    "category": "fashion",
+    "price": 478,
+    "originalPrice": 1499,
+    "badge": "MYNTRA · INDIA EDIT",
+    "visual": "top",
+    "styleType": "top",
+    "colour": "Black",
+    "sleeveLength": "Short sleeve",
+    "neckline": "Square Neck",
+    "pattern": "Solid",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "marketLink": "https://www.myntra.com/tops/sathray/sathray-puff-sleeve-smocked-cotton-blend-peplum-top/45552602/buy",
+    "description": "SATHRAY Puff Sleeve Smocked Cotton Blend Peplum Top. Short sleeve, Square Neck, Black. Check Myntra for current price and availability.",
+    "priceCheckedAt": "2026-12-27",
+    "sleeveStyle": "Puff Sleeves",
+    "silhouette": "Peplum"
+  },
+  {
+    "id": "myntra-48501474",
+    "name": "DressBerry Floral Embroidered Puff Sleeve Cotton Blend Top",
+    "brand": "DressBerry",
+    "category": "fashion",
+    "price": 585,
+    "originalPrice": 999,
+    "badge": "MYNTRA · INDIA EDIT",
+    "visual": "top",
+    "styleType": "top",
+    "colour": "White",
+    "sleeveLength": "Short sleeve",
+    "neckline": "Round Neck",
+    "pattern": "Floral",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "marketLink": "https://www.myntra.com/tops/dressberry/dressberry-floral-embroidered-puff-sleeve-cotton-blend-top/48501474/buy",
+    "description": "DressBerry Floral Embroidered Puff Sleeve Cotton Blend Top. Short sleeve, Round Neck, White. Check Myntra for current price and availability.",
+    "priceCheckedAt": "2026-12-27",
+    "sleeveStyle": "Puff Sleeves"
+  },
+  {
+    "id": "myntra-38992264",
+    "name": "SZN Women's Lace Detail Square Neck Full Sleeve Top",
+    "brand": "SZN",
+    "category": "fashion",
+    "price": 999,
+    "originalPrice": 999,
+    "badge": "MYNTRA · INDIA EDIT",
+    "visual": "top",
+    "styleType": "top",
+    "colour": "Burgundy",
+    "sleeveLength": "Long sleeve",
+    "neckline": "Square Neck",
+    "pattern": "Solid",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "marketLink": "https://www.myntra.com/tops/szn/szn-womens-lace-detail-square-neck-full-sleeve-top/38992264/buy",
+    "description": "SZN Women's Lace Detail Square Neck Full Sleeve Top. Long sleeve, Square Neck, Burgundy. Check Myntra for current price and availability.",
+    "priceCheckedAt": "2026-12-27",
+    "sleeveStyle": "Regular Sleeves"
+  },
+  {
+    "id": "myntra-46226929",
+    "name": "Zelvo Long Sleeves Wrap Top",
+    "brand": "Zelvo",
+    "category": "fashion",
+    "price": 488,
+    "originalPrice": 999,
+    "badge": "MYNTRA · INDIA EDIT",
+    "visual": "top",
+    "styleType": "top",
+    "colour": "Brown",
+    "sleeveLength": "Long sleeve",
+    "neckline": "V-Neck",
+    "pattern": "Solid",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "marketLink": "https://www.myntra.com/tops/zelvo/zelvo-long-sleeves-wrap-top/46226929/buy",
+    "description": "Zelvo Long Sleeves Wrap Top. Long sleeve, V-Neck, Brown. Check Myntra for current price and availability.",
+    "priceCheckedAt": "2026-12-27",
+    "sleeveStyle": "Regular Sleeves",
+    "silhouette": "Wrap"
+  },
+  {
+    "id": "myntra-38889692",
+    "name": "glitchez Boat Neck Ruched Fitted Top",
+    "brand": "glitchez",
+    "category": "fashion",
+    "price": 295,
+    "originalPrice": 799,
+    "badge": "MYNTRA · INDIA EDIT",
+    "visual": "top",
+    "styleType": "top",
+    "colour": "Maroon",
+    "sleeveLength": "Sleeveless",
+    "neckline": "Boat Neck",
+    "pattern": "Solid",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "marketLink": "https://www.myntra.com/tops/glitchez/glitchez-boat-neck-ruched-fitted-top/38889692/buy",
+    "description": "glitchez Boat Neck Ruched Fitted Top. Sleeveless, Boat Neck, Maroon. Check Myntra for current price and availability.",
+    "priceCheckedAt": "2026-12-27",
+    "sleeveStyle": "No Sleeves",
+    "silhouette": "Fitted"
+  },
+  {
+    "id": "myntra-49640930",
+    "name": "SUTI SWAN Floral Print Halter Neck Cotton Top",
+    "brand": "SUTI SWAN",
+    "category": "fashion",
+    "price": 849,
+    "originalPrice": 849,
+    "badge": "MYNTRA · INDIA EDIT",
+    "visual": "top",
+    "styleType": "top",
+    "colour": "Teal",
+    "sleeveLength": "Sleeveless",
+    "neckline": "Halter Neck",
+    "pattern": "Floral",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "marketLink": "https://www.myntra.com/tops/suti+swan/suti-swan-floral-print-halter-neck-cotton-top/49640930/buy",
+    "description": "SUTI SWAN Floral Print Halter Neck Cotton Top. Sleeveless, Halter Neck, Teal. Check Myntra for current price and availability.",
+    "priceCheckedAt": "2026-12-27",
+    "sleeveStyle": "No Sleeves"
+  },
+  {
+    "id": "myntra-43226345",
+    "name": "French Connection Ruffled Pure Cotton Peplum Top",
+    "brand": "French Connection",
+    "category": "fashion",
+    "price": 965,
+    "originalPrice": 2299,
+    "badge": "MYNTRA · INDIA EDIT",
+    "visual": "top",
+    "styleType": "top",
+    "colour": "White",
+    "sleeveLength": "Short sleeve",
+    "neckline": "Round Neck",
+    "pattern": "Solid",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "marketLink": "https://www.myntra.com/tops/french+connection/french-connection-ruffled-pure-cotton-peplum-top/43226345/buy",
+    "description": "French Connection Ruffled Pure Cotton Peplum Top. Short sleeve, Round Neck, White. Check Myntra for current price and availability.",
+    "priceCheckedAt": "2026-12-27",
+    "sleeveStyle": "Puff Sleeves",
+    "silhouette": "Peplum"
+  },
+  {
+    "id": "myntra-40612125",
+    "name": "KALINI Floral Print Mandarin Collar Puff Sleeve Cotton Peplum Top",
+    "brand": "KALINI",
+    "category": "fashion",
+    "price": 485,
+    "originalPrice": 1999,
+    "badge": "MYNTRA · INDIA EDIT",
+    "visual": "top",
+    "styleType": "top",
+    "colour": "Blue",
+    "sleeveLength": "Three-quarter sleeve",
+    "neckline": "Mandarin Collar",
+    "pattern": "Ikat Print",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "marketLink": "https://www.myntra.com/tops/kalini/kalini-floral-print-mandarin-collar-puff-sleeve-cotton-peplum-top/40612125/buy",
+    "description": "KALINI Floral Print Mandarin Collar Puff Sleeve Cotton Peplum Top. Three-quarter sleeve, Mandarin Collar, Blue. Check Myntra for current price and availability.",
+    "priceCheckedAt": "2026-12-27",
+    "sleeveStyle": "Puff Sleeves"
+  },
+  {
+    "id": "myntra-24110362",
+    "name": "The Roadster Life Co. Striped Drop-Shoulder Sleeves Oversized T-shirt",
+    "brand": "Roadster",
+    "category": "fashion",
+    "price": 395,
+    "originalPrice": 1199,
+    "badge": "MYNTRA · INDIA EDIT",
+    "visual": "tshirt",
+    "styleType": "tshirt",
+    "colour": "Purple",
+    "sleeveLength": "Long sleeve",
+    "neckline": "Round Neck",
+    "pattern": "Striped",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "marketLink": "https://www.myntra.com/tshirts/roadster/the-roadster-life-co-striped-drop-shoulder-sleeves-oversized-t-shirt/24110362/buy",
+    "description": "The Roadster Life Co. Striped Drop-Shoulder Sleeves Oversized T-shirt. Long sleeve, Round Neck, Purple. Check Myntra for current price and availability.",
+    "priceCheckedAt": "2026-12-27",
+    "sleeveStyle": "Drop-Shoulder Sleeves"
+  },
+  {
+    "id": "myntra-43740261",
+    "name": "DressBerry Women Striped V-Neck Bio Finish T-shirt",
+    "brand": "DressBerry",
+    "category": "fashion",
+    "price": 360,
+    "originalPrice": 999,
+    "badge": "MYNTRA · INDIA EDIT",
+    "visual": "tshirt",
+    "styleType": "tshirt",
+    "colour": "White",
+    "sleeveLength": "Short sleeve",
+    "neckline": "V-Neck",
+    "pattern": "Striped",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "marketLink": "https://www.myntra.com/tshirts/dressberry/dressberry-women-striped-v-neck-bio-finish-t-shirt/43740261/buy",
+    "description": "DressBerry Women Striped V-Neck Bio Finish T-shirt. Short sleeve, V-Neck, White. Check Myntra for current price and availability.",
+    "priceCheckedAt": "2026-12-27",
+    "sleeveStyle": "Regular Sleeves"
+  },
+  {
+    "id": "myntra-31736010",
+    "name": "glitchez Graphic Printed Regular Fit T-shirt",
+    "brand": "glitchez",
+    "category": "fashion",
+    "price": 258,
+    "originalPrice": 699,
+    "badge": "MYNTRA · INDIA EDIT",
+    "visual": "tshirt",
+    "styleType": "tshirt",
+    "colour": "Lime Green",
+    "sleeveLength": "Short sleeve",
+    "neckline": "Round Neck",
+    "pattern": "Graphic",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "marketLink": "https://www.myntra.com/tshirts/glitchez/glitchez-graphic-printed-regular-fit-t-shirt/31736010/buy",
+    "description": "glitchez Graphic Printed Regular Fit T-shirt. Short sleeve, Round Neck, Lime Green. Check Myntra for current price and availability.",
+    "priceCheckedAt": "2026-12-27",
+    "sleeveStyle": "Regular Sleeves"
+  },
+  {
+    "id": "myntra-46905123",
+    "name": "glitchez Women Striped Polo Collar T-shirt",
+    "brand": "glitchez",
+    "category": "fashion",
+    "price": 599,
+    "originalPrice": 899,
+    "badge": "MYNTRA · INDIA EDIT",
+    "visual": "tshirt",
+    "styleType": "tshirt",
+    "colour": "Blue",
+    "sleeveLength": "Short sleeve",
+    "neckline": "Polo Collar",
+    "pattern": "Striped",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "marketLink": "https://www.myntra.com/tshirts/glitchez/glitchez-women-striped-polo-collar-t-shirt/46905123/buy",
+    "description": "glitchez Women Striped Polo Collar T-shirt. Short sleeve, Polo Collar, Blue. Check Myntra for current price and availability.",
+    "priceCheckedAt": "2026-12-27",
+    "sleeveStyle": "Regular Sleeves"
+  },
+  {
+    "id": "myntra-37934208",
+    "name": "DressBerry Solid Ribbed T-shirt",
+    "brand": "DressBerry",
+    "category": "fashion",
+    "price": 189,
+    "originalPrice": 999,
+    "badge": "MYNTRA · INDIA EDIT",
+    "visual": "tshirt",
+    "styleType": "tshirt",
+    "colour": "Blue",
+    "sleeveLength": "Short sleeve",
+    "neckline": "Round Neck",
+    "pattern": "Self Design",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "marketLink": "https://www.myntra.com/tshirts/dressberry/dressberry-solid-ribbed-t-shirt/37934208/buy",
+    "description": "DressBerry Solid Ribbed T-shirt. Short sleeve, Round Neck, Blue. Check Myntra for current price and availability.",
+    "priceCheckedAt": "2026-12-27",
+    "sleeveStyle": "Regular Sleeves"
+  },
+  {
+    "id": "myntra-46257814",
+    "name": "Imsa Moda Women Henley Neck T-shirt",
+    "brand": "Imsa Moda",
+    "category": "fashion",
+    "price": 316,
+    "originalPrice": 1999,
+    "badge": "MYNTRA · INDIA EDIT",
+    "visual": "tshirt",
+    "styleType": "tshirt",
+    "colour": "Beige",
+    "sleeveLength": "Long sleeve",
+    "neckline": "Henley Neck",
+    "pattern": "Solid",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "marketLink": "https://www.myntra.com/tshirts/imsa+moda/imsa-moda-women-henley-neck-t-shirt/46257814/buy",
+    "description": "Imsa Moda Women Henley Neck T-shirt. Long sleeve, Henley Neck, Beige. Check Myntra for current price and availability.",
+    "priceCheckedAt": "2026-12-27",
+    "sleeveStyle": "Regular Sleeves"
+  },
+  {
+    "id": "myntra-49667353",
+    "name": "HERE&NOW Women 2 V-Neck Puff Sleeves T-shirt",
+    "brand": "HERE&NOW",
+    "category": "fashion",
+    "price": 471,
+    "originalPrice": 1999,
+    "badge": "MYNTRA · INDIA EDIT",
+    "visual": "tshirt",
+    "styleType": "tshirt",
+    "colour": "Pink",
+    "sleeveLength": "Long sleeve",
+    "neckline": "V-Neck",
+    "pattern": "Self Design",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "marketLink": "https://www.myntra.com/tshirts/here%26now/herenow-women-2-v-neck-puff-sleeves-t-shirt/49667353/buy",
+    "description": "HERE&NOW Women 2 V-Neck Puff Sleeves T-shirt. Long sleeve, V-Neck, Pink. Check Myntra for current price and availability.",
+    "priceCheckedAt": "2026-12-27",
+    "sleeveStyle": "Puff Sleeves"
+  },
+  {
+    "id": "myntra-45348239",
+    "name": "MANGO Women Striped Pure Cotton T-shirt",
+    "brand": "MANGO",
+    "category": "fashion",
+    "price": 534,
+    "originalPrice": 890,
+    "badge": "MYNTRA · INDIA EDIT",
+    "visual": "tshirt",
+    "styleType": "tshirt",
+    "colour": "White",
+    "sleeveLength": "Short sleeve",
+    "neckline": "Round Neck",
+    "pattern": "Striped",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "marketLink": "https://www.myntra.com/tshirts/mango/mango-women-striped-pure-cotton-t-shirt/45348239/buy",
+    "description": "MANGO Women Striped Pure Cotton T-shirt. Short sleeve, Round Neck, White. Check Myntra for current price and availability.",
+    "priceCheckedAt": "2026-12-27",
+    "sleeveStyle": "Regular Sleeves"
+  },
+  {
+    "id": "myntra-49686594",
+    "name": "max Women Striped T-shirt",
+    "brand": "max",
+    "category": "fashion",
+    "price": 399,
+    "originalPrice": 399,
+    "badge": "MYNTRA · INDIA EDIT",
+    "visual": "tshirt",
+    "styleType": "tshirt",
+    "colour": "Red",
+    "sleeveLength": "Three-quarter sleeve",
+    "neckline": "Round Neck",
+    "pattern": "Striped",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XXL"
+    ],
+    "marketLink": "https://www.myntra.com/tshirts/max/max-women-striped-t-shirt/49686594/buy",
+    "description": "max Women Striped T-shirt. Three-quarter sleeve, Round Neck, Red. Check Myntra for current price and availability.",
+    "priceCheckedAt": "2026-12-27",
+    "sleeveStyle": "Regular Sleeves"
+  },
+  {
+    "id": "myntra-40031664",
+    "name": "max Women Polo Collar T-shirt",
+    "brand": "max",
+    "category": "fashion",
+    "price": 499,
+    "originalPrice": 499,
+    "badge": "MYNTRA · INDIA EDIT",
+    "visual": "tshirt",
+    "styleType": "tshirt",
+    "colour": "Maroon",
+    "sleeveLength": "Short sleeve",
+    "neckline": "Polo Collar",
+    "pattern": "Solid",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "marketLink": "https://www.myntra.com/tshirts/max/max-women-polo-collar-t-shirt/40031664/buy",
+    "description": "max Women Polo Collar T-shirt. Short sleeve, Polo Collar, Maroon. Check Myntra for current price and availability.",
+    "priceCheckedAt": "2026-12-27",
+    "sleeveStyle": "Regular Sleeves"
+  }
+]);
+
 const catalogPhotos = {
     "mascara-brown": {
       "kind": "shade",
@@ -1236,6 +2042,158 @@ const catalogPhotos = {
     "referenceName": "Moda Rapido Halter Neck Crop Top"
   }
 };
+Object.assign(catalogPhotos, {
+  "myntra-49619550": {
+    "kind": "product",
+    "source": "https://www.myntra.com/dresses/neudis/neudis-striped-puff-sleeve-a-line-dress/49619550/buy",
+    "referenceName": "NEUDIS Striped Puff Sleeve A-Line Dress"
+  },
+  "myntra-30984175": {
+    "kind": "product",
+    "source": "https://www.myntra.com/dresses/saffe/saffe-womens-textured-full-sleeve-v-neck-bodycon-body-fitted-midi-dress/30984175/buy",
+    "referenceName": "SAFFE Women's Textured Full Sleeve V-Neck Bodycon Body Fitted Midi Dress"
+  },
+  "myntra-21731532": {
+    "kind": "product",
+    "source": "https://www.myntra.com/dresses/styli/styli-floral-printed-v-neck-maxi-wrap-dress/21731532/buy",
+    "referenceName": "Styli Floral Printed V-Neck Maxi Wrap Dress"
+  },
+  "myntra-32616540": {
+    "kind": "product",
+    "source": "https://www.myntra.com/dresses/corsica/corsica-women-floral-printed-shoulder-straps-backless-fit--flare-mini-dress/32616540/buy",
+    "referenceName": "CORSICA Women Floral Printed Shoulder Straps Backless Fit & Flare Mini Dress"
+  },
+  "myntra-41720942": {
+    "kind": "product",
+    "source": "https://www.myntra.com/dresses/soften/soften-women-black-cotton-denim-button-down-midi-shirt-dress/41720942/buy",
+    "referenceName": "SOFTEN Women Black Cotton Denim Button-Down Midi Shirt Dress"
+  },
+  "myntra-46286412": {
+    "kind": "product",
+    "source": "https://www.myntra.com/dresses/jenkra/jenkra-puff-sleeve-velvet-a-line-midi-dress/46286412/buy",
+    "referenceName": "JENKRA Puff Sleeve Velvet A-Line Midi Dress"
+  },
+  "myntra-48984156": {
+    "kind": "product",
+    "source": "https://www.myntra.com/dresses/vanasutra/vanasutra-floral-print-a-line-maxi-dress/48984156/buy",
+    "referenceName": "Vanasutra Floral Print A-Line Maxi Dress"
+  },
+  "myntra-39693030": {
+    "kind": "product",
+    "source": "https://www.myntra.com/dresses/neudis/neudis-floral-print-a-line-midi-dress/39693030/buy",
+    "referenceName": "NEUDIS Floral Print A-Line Midi Dress"
+  },
+  "myntra-49616490": {
+    "kind": "product",
+    "source": "https://www.myntra.com/dresses/kamla+fabtex/kamla-fabtex-floral-print-puff-sleeve-a-line-midi-dress/49616490/buy",
+    "referenceName": "KAMLA FABTEX Floral Print Puff Sleeve A-Line Midi Dress"
+  },
+  "myntra-38625404": {
+    "kind": "product",
+    "source": "https://www.myntra.com/dresses/aadvika/aadvika-women-rust-solid-midi-dress/38625404/buy",
+    "referenceName": "AADVIKA Women Rust Solid Midi Dress"
+  },
+  "myntra-46925425": {
+    "kind": "product",
+    "source": "https://www.myntra.com/tops/here%26now/herenow-polka-dot-print-halter-neck-ruffles-top/46925425/buy",
+    "referenceName": "HERE&NOW Polka Dot Print Halter Neck Ruffles Top"
+  },
+  "myntra-31673225": {
+    "kind": "product",
+    "source": "https://www.myntra.com/tops/glitchez/glitchez-flare-sleeves-textured-crop-bardot-top/31673225/buy",
+    "referenceName": "glitchez Flare Sleeves Textured Crop Bardot Top"
+  },
+  "myntra-45552602": {
+    "kind": "product",
+    "source": "https://www.myntra.com/tops/sathray/sathray-puff-sleeve-smocked-cotton-blend-peplum-top/45552602/buy",
+    "referenceName": "SATHRAY Puff Sleeve Smocked Cotton Blend Peplum Top"
+  },
+  "myntra-48501474": {
+    "kind": "product",
+    "source": "https://www.myntra.com/tops/dressberry/dressberry-floral-embroidered-puff-sleeve-cotton-blend-top/48501474/buy",
+    "referenceName": "DressBerry Floral Embroidered Puff Sleeve Cotton Blend Top"
+  },
+  "myntra-38992264": {
+    "kind": "product",
+    "source": "https://www.myntra.com/tops/szn/szn-womens-lace-detail-square-neck-full-sleeve-top/38992264/buy",
+    "referenceName": "SZN Women's Lace Detail Square Neck Full Sleeve Top"
+  },
+  "myntra-46226929": {
+    "kind": "product",
+    "source": "https://www.myntra.com/tops/zelvo/zelvo-long-sleeves-wrap-top/46226929/buy",
+    "referenceName": "Zelvo Long Sleeves Wrap Top"
+  },
+  "myntra-38889692": {
+    "kind": "product",
+    "source": "https://www.myntra.com/tops/glitchez/glitchez-boat-neck-ruched-fitted-top/38889692/buy",
+    "referenceName": "glitchez Boat Neck Ruched Fitted Top"
+  },
+  "myntra-49640930": {
+    "kind": "product",
+    "source": "https://www.myntra.com/tops/suti+swan/suti-swan-floral-print-halter-neck-cotton-top/49640930/buy",
+    "referenceName": "SUTI SWAN Floral Print Halter Neck Cotton Top"
+  },
+  "myntra-43226345": {
+    "kind": "product",
+    "source": "https://www.myntra.com/tops/french+connection/french-connection-ruffled-pure-cotton-peplum-top/43226345/buy",
+    "referenceName": "French Connection Ruffled Pure Cotton Peplum Top"
+  },
+  "myntra-40612125": {
+    "kind": "product",
+    "source": "https://www.myntra.com/tops/kalini/kalini-floral-print-mandarin-collar-puff-sleeve-cotton-peplum-top/40612125/buy",
+    "referenceName": "KALINI Floral Print Mandarin Collar Puff Sleeve Cotton Peplum Top"
+  },
+  "myntra-24110362": {
+    "kind": "product",
+    "source": "https://www.myntra.com/tshirts/roadster/the-roadster-life-co-striped-drop-shoulder-sleeves-oversized-t-shirt/24110362/buy",
+    "referenceName": "The Roadster Life Co. Striped Drop-Shoulder Sleeves Oversized T-shirt"
+  },
+  "myntra-43740261": {
+    "kind": "product",
+    "source": "https://www.myntra.com/tshirts/dressberry/dressberry-women-striped-v-neck-bio-finish-t-shirt/43740261/buy",
+    "referenceName": "DressBerry Women Striped V-Neck Bio Finish T-shirt"
+  },
+  "myntra-31736010": {
+    "kind": "product",
+    "source": "https://www.myntra.com/tshirts/glitchez/glitchez-graphic-printed-regular-fit-t-shirt/31736010/buy",
+    "referenceName": "glitchez Graphic Printed Regular Fit T-shirt"
+  },
+  "myntra-46905123": {
+    "kind": "product",
+    "source": "https://www.myntra.com/tshirts/glitchez/glitchez-women-striped-polo-collar-t-shirt/46905123/buy",
+    "referenceName": "glitchez Women Striped Polo Collar T-shirt"
+  },
+  "myntra-37934208": {
+    "kind": "product",
+    "source": "https://www.myntra.com/tshirts/dressberry/dressberry-solid-ribbed-t-shirt/37934208/buy",
+    "referenceName": "DressBerry Solid Ribbed T-shirt"
+  },
+  "myntra-46257814": {
+    "kind": "product",
+    "source": "https://www.myntra.com/tshirts/imsa+moda/imsa-moda-women-henley-neck-t-shirt/46257814/buy",
+    "referenceName": "Imsa Moda Women Henley Neck T-shirt"
+  },
+  "myntra-49667353": {
+    "kind": "product",
+    "source": "https://www.myntra.com/tshirts/here%26now/herenow-women-2-v-neck-puff-sleeves-t-shirt/49667353/buy",
+    "referenceName": "HERE&NOW Women 2 V-Neck Puff Sleeves T-shirt"
+  },
+  "myntra-45348239": {
+    "kind": "product",
+    "source": "https://www.myntra.com/tshirts/mango/mango-women-striped-pure-cotton-t-shirt/45348239/buy",
+    "referenceName": "MANGO Women Striped Pure Cotton T-shirt"
+  },
+  "myntra-49686594": {
+    "kind": "product",
+    "source": "https://www.myntra.com/tshirts/max/max-women-striped-t-shirt/49686594/buy",
+    "referenceName": "max Women Striped T-shirt"
+  },
+  "myntra-40031664": {
+    "kind": "product",
+    "source": "https://www.myntra.com/tshirts/max/max-women-polo-collar-t-shirt/40031664/buy",
+    "referenceName": "max Women Polo Collar T-shirt"
+  }
+});
 const otherPhotos = {
   "ajmal-neea": "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&fm=jpg&q=82&w=1000",
   "bewakoof-sling": "https://images.unsplash.com/photo-1594223274512-ad4803739b7c?auto=format&fit=crop&fm=jpg&q=82&w=1000"
