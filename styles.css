@@ -796,3 +796,9 @@ main { max-width: 1430px; padding: 0 4.3% 45px; margin: 0 auto; }
 .art-model--saree::before {content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.45) 31%,transparent 45%,rgba(113,88,59,.24) 47%,transparent 59%);}
 .art-model--coord {width:84px;height:132px;background:linear-gradient(115deg,rgba(255,255,255,.35),transparent 50%,rgba(26,39,58,.28)),var(--fabric-tone,#6786ad);clip-path:polygon(29% 0,43% 5%,57% 5%,71% 0,95% 12%,82% 30%,72% 23%,76% 44%,24% 44%,28% 23%,18% 30%,5% 12%,29% 0,30% 49%,70% 49%,76% 100%,55% 100%,50% 65%,45% 100%,24% 100%);}
 .product-art--jeans .art-label,.product-art--skirt .art-label,.product-art--saree .art-label,.product-art--coord .art-label {display:none;}
+
+/* Keep complete product packs and garments visible in the catalog and details. */
+.product-photo--fashion { object-fit:contain; background:#f3eee9; }
+.product-photo--packshot { object-fit:contain; background:#f8f6f3; }
+.photo-source { color:#766d67; font-size:12px; line-height:1.5; }
+.photo-source a { color:#864b59; text-decoration:underline; }

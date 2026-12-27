@@ -7,7 +7,7 @@
   "scripts": {
     "start": "node server.js",
     "test": "node --test tests/*.test.js",
-    "build": "mkdir -p public/data && cp index.html styles.css app.js game.js public/ && cp data/products.js data/market-guide.js public/data/"
+    "build": "mkdir -p public/data && cp index.html styles.css app.js game.js public/ && cp data/products.js data/market-guide.js public/data/ && cp -R catalog-images public/"
   },
   "engines": {
     "node": ">=20"

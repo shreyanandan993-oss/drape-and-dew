@@ -928,69 +928,316 @@ const featuredIndia = featuredIndiaIds.map(id => productCatalog.find(product => 
 for (const product of featuredIndia) productCatalog.splice(productCatalog.indexOf(product), 1);
 productCatalog.unshift(...featuredIndia);
 
-const imageByVisual = {
-  lipstick: [
-    "https://images.unsplash.com/photo-1645961359170-c01fa306aa6b?auto=format&fit=crop&fm=jpg&q=82&w=1000",
-    "https://images.unsplash.com/photo-1645961359159-c57c39d461b2?auto=format&fit=crop&fm=jpg&q=82&w=1000"
-  ],
-  foundation: [
-    "https://images.unsplash.com/photo-1776015036380-4022fe844ed8?auto=format&fit=crop&fm=jpg&q=82&w=1000",
-    "https://masha.com.my/products/Cosmetic/Foundation%20Liquid.png"
-  ],
-  concealer: ["https://inglotcosmetics.com/27389-large_default/hd-perfect-coverup-foundation.jpg"],
-  serum: ["https://nutriderma.co.za/cdn/shop/files/Hyaluronic_serum_6a0a119b-e8f2-4b3b-b766-3d25c1839024.jpg?v=1759318130&width=1200"],
-  cream: ["https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&fm=jpg&q=82&w=1000"],
-  palette: ["https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&fm=jpg&q=82&w=1000"],
-  makeup: ["https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&fm=jpg&q=82&w=1000"],
-  mascara: [
-    "https://www.colorshow.pk/cdn/shop/products/Mayb-CECM_1.jpg?v=1619520951",
-    "https://www.maybelline.co.in/-/media/project/loreal/brand-sites/mny/apac/in/products/eye-makeup/mascara/lash-sensational-sky-high-mascara/modules/product-info/lasd-day-carousal_1.jpg?ch=530&cw=530&cx=0&cy=0&hash=E1DA192564B764A8FB0F03CC8F981895&rev=edaa8e7ac7914e6ab1ea3a4c94c9dbf1"
-  ],
-  perfume: ["https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&fm=jpg&q=82&w=1000"],
-  kurta: [
-    "https://images.unsplash.com/photo-1742800788220-1e42256d6022?auto=format&fit=crop&fm=jpg&q=82&w=1000",
-    "https://images.unsplash.com/photo-1742800766508-da7ac424b073?auto=format&fit=crop&fm=jpg&q=82&w=1000"
-  ],
-  dress: [
-    "https://images.unsplash.com/photo-1739779060733-7d5e2d39977f?auto=format&fit=crop&fm=jpg&q=82&w=1000",
-    "https://www.veromoda.in/cdn/shop/files/245299701_g0.jpg?v=1745700397&width=1200",
-    "https://images.unsplash.com/photo-1718153170728-e954b2489db9?auto=format&fit=crop&fm=jpg&q=82&w=1000",
-    "https://images.unsplash.com/photo-1742800766508-da7ac424b073?auto=format&fit=crop&fm=jpg&q=82&w=1000"
-  ],
-  top: ["https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&fm=jpg&q=82&w=1000"],
-  tshirt: ["https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&fm=jpg&q=82&w=1000"],
-  halter: ["https://cdn.shopify.com/s/files/1/0030/5237/2035/products/JOY07086_1024x1024.jpg?v=1658828174"],
-  sleeveless: ["https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&fm=jpg&q=82&w=1000"],
-  "tank-top": ["https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&fm=jpg&q=82&w=1000"],
-  "long-sleeve-top": ["https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?auto=format&fit=crop&fm=jpg&q=82&w=1000"],
-  "fitted-top": ["https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&fm=jpg&q=82&w=1000"],
-  "crop-top": ["https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&fm=jpg&q=82&w=1000"],
-  bag: ["https://images.unsplash.com/photo-1594223274512-ad4803739b7c?auto=format&fit=crop&fm=jpg&q=82&w=1000"],
-  sunnies: ["https://images.unsplash.com/photo-1594223274512-ad4803739b7c?auto=format&fit=crop&fm=jpg&q=82&w=1000"]
-};
-const imageIndexByVisual = new Map();
-for (const product of productCatalog) {
-  const images = imageByVisual[product.visual] || [];
-  if (images.length && !product.illustrationOnly) {
-    const imageIndex = imageIndexByVisual.get(product.visual) || 0;
-    product.imageUrl = images[imageIndex % images.length];
-    imageIndexByVisual.set(product.visual, imageIndex + 1);
+// Product-specific photos are bundled so the catalog also works without retailer hotlinks.
+// Style references are identified separately from photos of the listed product.
+const catalogPhotos = {
+  "roadster-white-cotton-tee": {
+    "kind": "product",
+    "source": "https://www.myntra.com/tshirts/roadster/roadster-women-white-cotton-pure-cotton-t-shirt/2355195/buy"
+  },
+  "vishudh-floral-midi": {
+    "kind": "product",
+    "source": "https://www.myntra.com/dress/vishudh/vishudh-women-cotton-floral-printed-midi-dress/32716153/buy"
+  },
+  "anouk-floral-straight-kurta": {
+    "kind": "product",
+    "source": "https://www.myntra.com/kurtas/anouk/anouk-floral-printed-round-neck-pure-cotton-straight-kurta/27021078/buy"
+  },
+  "roadster-straight-jeans": {
+    "kind": "product",
+    "source": "https://www.myntra.com/jeans/roadster/roadster-women-blue-straight-fit-high-rise-stretchable-jeans/14954628/buy"
+  },
+  "dmp-anarkali-kurti": {
+    "kind": "product",
+    "source": "https://www.myntra.com/kurtis/dmpfashion/dmp-fashion-floral-printed-pure-cotton-anarkali-short-kurti/33340125/buy"
+  },
+  "street9-satin-skirt": {
+    "kind": "product",
+    "source": "https://www.myntra.com/skirts/street9/street-9-a-line-midi-satin-skirt/34649131/buy"
+  },
+  "chemistry-pleated-skirt": {
+    "kind": "product",
+    "source": "https://www.myntra.com/skirts/chemistry/chemistry-women-a-line-pleated-maxi-skirts/36738550/buy"
+  },
+  "dillinger-pink-oversized-tee": {
+    "kind": "product",
+    "source": "https://www.myntra.com/tshirts/dillinger/dillinger-women-dusty-pink-solid-pure-cotton-oversized-t-shirt/19726944/buy"
+  },
+  "roadster-dusty-pink-tee": {
+    "kind": "product",
+    "source": "https://www.myntra.com/tshirts/roadster/roadster-women-dusty-pink--cotton-t-shirt/16961920/buy"
+  },
+  "chemistry-cotton-midi": {
+    "kind": "product",
+    "source": "https://www.myntra.com/dresses/chemistry/chemistry-floral-print-a-line-cotton-midi-dress/24923768/buy"
+  },
+  "aks-green-floral-midi": {
+    "kind": "product",
+    "source": "https://www.myntra.com/dresses/aks/aks-floral-printed-cotton-a-line-midi-dress/25652140/buy"
+  },
+  "maybelline-matte-ink": {
+    "kind": "product",
+    "source": "https://www.myntra.com/lipstick/maybelline/maybelline-new-york-superstay-matte-ink-liquid-lipstick---230-transformer---5ml/8051027/buy",
+    "referenceName": "Maybelline New York Superstay Matte Ink Liquid Lipstick - 230 Transformer - 5ml"
+  },
+  "maybelline-sensational-liquid": {
+    "kind": "product",
+    "source": "https://www.myntra.com/lipstick/maybelline/maybelline-new-york-sensational-liquid-matte-lipstick-7-ml---sensationally-me-08/11178096/buy",
+    "referenceName": "Maybelline New York Sensational Liquid Matte Lipstick 7 ml - Sensationally Me 08"
+  },
+  "lakme-forever-matte": {
+    "kind": "product",
+    "source": "https://www.myntra.com/lipstick/lakme/lakme-forever-matte-lightweight--transferproof-16hr-liquid-lipstick-56ml---rosewood/20616942/buy",
+    "referenceName": "Lakme Forever Matte Lightweight & Transferproof 16Hr Liquid Lipstick 5.6ml - Rosewood"
+  },
+  "maybelline-age-rewind": {
+    "kind": "product",
+    "source": "https://www.myntra.com/concealer/maybelline/maybelline-new-york-instant-age-rewind-concealer---light-6-ml/7638906/buy",
+    "referenceName": "Maybelline New York Instant Age Rewind Concealer - Light 6 ml"
+  },
+  "plum-moisturizer": {
+    "kind": "product",
+    "source": "https://www.myntra.com/day-cream/plum/plum-2-niacinamide-oil-free-gel-moisturizer-with-rice-water--24-hr-hydration---100gm/48462817/buy",
+    "referenceName": "Plum 2% Niacinamide Oil-Free Gel Moisturizer with Rice Water | 24 Hr Hydration - 100gm"
+  },
+  "cetaphil-cleanser": {
+    "kind": "product",
+    "source": "https://images-static.nykaa.com/media/catalog/product/b/1/b1d618aNYCETA0000006_1.jpg",
+    "referenceName": "Cetaphil Gentle Skin Cleanser"
+  },
+  "mcaffeine-under-eye-cream": {
+    "kind": "product",
+    "source": "https://www.myntra.com/under-eye-creams-and-serums/mcaffeine/mcaffeine-coffee-under-eye-cream---15ml/19880476/buy",
+    "referenceName": "MCaffeine Coffee Under Eye Cream - 15ml"
+  },
+  "simple-refreshing-face-wash": {
+    "kind": "product",
+    "source": "https://www.myntra.com/face-wash-and-cleanser/simple/simple-kind-to-skin-refreshing-facial-wash-with-pro-vit-b5--vit-e---100ml/25012970/buy",
+    "referenceName": "Simple Kind to Skin Refreshing Facial Wash with Pro-Vit B5 & Vit E - 100ml"
+  },
+  "cerave-hydrating-cleanser": {
+    "kind": "product",
+    "source": "https://cdn11.bigcommerce.com/s-9wn8an8lno/images/stencil/500x659/products/13763/25988/CeraVe_Hydrating_Cleanser_473ml__01039.1712888041.png?c=1",
+    "referenceName": "CeraVe Hydrating Cleanser"
+  },
+  "cetaphil-brightening-night-cream": {
+    "kind": "product",
+    "source": "https://www.myntra.com/night-cream/cetaphil/cetaphil-derma-bright-healthy-radiance-night-cream-for-uneven-tone-with-niacinamide---50-g/17106948/buy",
+    "referenceName": "Cetaphil Derma Bright Healthy Radiance Night Cream for Uneven Tone with Niacinamide - 50 g"
+  },
+  "maybelline-creamy-matte": {
+    "kind": "product",
+    "source": "https://www.myntra.com/lipstick/maybelline/maybelline-new-york-color-sensational-creamy-matte-lipstick---657-nude-nuance---39g/11581508/buy",
+    "referenceName": "Maybelline New York Color Sensational Creamy Matte Lipstick - 657 Nude Nuance - 3.9g"
+  },
+  "maybelline-vinyl-ink": {
+    "kind": "product",
+    "source": "https://www.myntra.com/lipstick/maybelline/maybelline-new-york-superstay-vinyl-ink-liquid-lipstick---irresistible---42ml/22998382/buy",
+    "referenceName": "Maybelline New York Superstay Vinyl Ink Liquid Lipstick - Irresistible - 4.2ml"
+  },
+  "lakme-powerplay": {
+    "kind": "product",
+    "source": "https://www.myntra.com/lipstick/lakme/lakme-9to5-powerplay-priming-matte-lipstick-36g---lasts-16hrs---burgundy-passion/14095434/buy",
+    "referenceName": "Lakme 9to5 Powerplay Priming Matte Lipstick 3.6g - Lasts 16hrs - Burgundy Passion"
+  },
+  "maybelline-crayon": {
+    "kind": "product",
+    "source": "https://www.myntra.com/lipstick/maybelline/maybelline-new-york-superstay-matte-ink-crayon-lipstick---25-stay-exceptional/10999984/buy",
+    "referenceName": "Maybelline New York SuperStay Matte Ink Crayon Lipstick - 25 Stay Exceptional"
+  },
+  "maybelline-lifter-gloss": {
+    "kind": "product",
+    "source": "https://www.myntra.com/lip-gloss/maybelline/maybelline-new-york-non-sticky-tinted-lifter-lip-gloss-with-hyaluronic-acid-54ml---petal/19156190/buy",
+    "referenceName": "Maybelline New York Non-Sticky Tinted Lifter Lip Gloss with Hyaluronic Acid 5.4ml - Petal"
+  },
+  "maybelline-fitme-foundation": {
+    "kind": "product",
+    "source": "https://www.myntra.com/foundation/maybelline/maybelline-new-york-fit-me-matteporeless-liquid-foundation-30-ml---classic-ivory-120/10251869/buy",
+    "referenceName": "Maybelline New York Fit Me Matte+Poreless Liquid Foundation 30 ml - Classic Ivory 120"
+  },
+  "maybelline-fitme-concealer": {
+    "kind": "product",
+    "source": "https://www.myntra.com/concealer/maybelline/maybelline-new-york-fit-me-concealer-68ml---medium-25/1546434/buy",
+    "referenceName": "Maybelline New York Fit Me Concealer 6.8ml - Medium 25"
+  },
+  "maybelline-skin-tint": {
+    "kind": "product",
+    "source": "https://www.myntra.com/bb-and-cc-cream/maybelline/maybelline-new-york-fit-me-glow-spf50-bb-cream-with-24h-hydration--niacinamide---shade-50/38911900/buy",
+    "referenceName": "Maybelline New York Fit Me Glow SPF50 BB Cream with 24H Hydration & Niacinamide - Shade 50"
+  },
+  "maybelline-colossal-mascara": {
+    "kind": "product",
+    "source": "https://www.myntra.com/mascara/maybelline/maybelline-new-york-washable-volume-express-colossal-mascara---black---10g/10848916/buy",
+    "referenceName": "Maybelline New York Washable Volume Express Colossal Mascara - Black - 10g"
+  },
+  "maybelline-sky-high": {
+    "kind": "product",
+    "source": "https://www.myntra.com/mascara/maybelline/maybelline-new-york-lash-sensational-sky-high-easy-wash-mascara-6-ml---cosmic-black/34718702/buy",
+    "referenceName": "Maybelline New York Lash Sensational Sky High Easy Wash Mascara 6 ml - Cosmic Black"
+  },
+  "maybelline-colossal-kajal": {
+    "kind": "product",
+    "source": "https://www.myntra.com/kajal/maybelline/maybelline-new-york-colossal-kajal---long-lasting-waterproof---super-black---035g/5660739/buy",
+    "referenceName": "Maybelline New York Colossal Kajal - Long Lasting Waterproof - Super Black - 0.35g"
+  },
+  "wishcare-sunscreen": {
+    "kind": "product",
+    "source": "https://www.myntra.com/face-sunscreen/wishcare/wishcare-niacinamide-oil-balance-fluid-sunscreen-spf50-pa--sunscreen-for-women--men-/39811245/buy",
+    "referenceName": "WishCare Niacinamide Oil Balance Fluid Sunscreen SPF50 PA++++ | Sunscreen For Women & Men"
+  },
+  "minimalist-under-eye-cream": {
+    "kind": "product",
+    "source": "https://www.myntra.com/under-eye-creams-and-serums/minimalist/minimalist-vitamin-k-retinal-eye-cream-for-under-eye-dark-circles--puffiness---14g/25107130/buy",
+    "referenceName": "Minimalist Vitamin K Retinal Eye Cream For Under Eye Dark Circles & Puffiness - 14g"
+  },
+  "raaga-detanning-cream": {
+    "kind": "product",
+    "source": "https://www.nykaa.com/raaga-professional-detan-tan-removal-cream/p/508554",
+    "referenceName": "Raaga Professional De-Tan Removal Cream"
+  },
+  "minimalist-salicylic-cleanser": {
+    "kind": "product",
+    "source": "https://www.myntra.com/face-wash-and-cleanser/minimalist/minimalist-salicylic-acid--lha-02-cleanser--250-ml/31777140/buy",
+    "referenceName": "Minimalist Salicylic Acid + LHA 02% Cleanser- 250 ml"
+  },
+  "minimalist-niacinamide-serum": {
+    "kind": "product",
+    "source": "https://www.myntra.com/serum-and-gel/minimalist/minimalist-niacinamide-10-face-serum-for-regulates-sebum---10ml/27955570/buy",
+    "referenceName": "Minimalist Niacinamide 10% Face Serum For Regulates Sebum - 10ml"
+  },
+  "minimalist-vitamin-c-serum": {
+    "kind": "product",
+    "source": "https://www.myntra.com/serum-and-gel/minimalist/minimalist-vitamin-c-10-face-serum-for-brighter--healthy-skin---10ml/27955566/buy",
+    "referenceName": "Minimalist Vitamin C 10% Face Serum for Brighter & Healthy Skin - 10ml"
+  },
+  "plum-green-tea-toner": {
+    "kind": "product",
+    "source": "https://www.bbassets.com/media/uploads/p/l/1200006486_2-plum-green-tea-alcohol-free-toner.jpg",
+    "referenceName": "Plum Green Tea Alcohol-Free Toner"
+  },
+  "minimalist-b12-moisturizer": {
+    "kind": "product",
+    "source": "https://www.myntra.com/day-cream/minimalist/minimalist-vitamin-b12--repair-complex-55-face-moisturizer-with-ceramides---50g/34355735/buy",
+    "referenceName": "Minimalist Vitamin B12 + Repair Complex 5.5% Face Moisturizer with Ceramides - 50g"
+  },
+  "dot-key-cica-night-gel": {
+    "kind": "product",
+    "source": "https://www.bigbasket.com/pd/40265388/dot-key-dot-key-cica-calming-skin-renewing-night-gel-60ml-60ml/",
+    "referenceName": "Dot & Key Cica Calming Night Gel"
+  },
+  "anouk-printed-kurta": {
+    "kind": "style",
+    "source": "https://www.myntra.com/kurtas/anouk+rustic/anouk-rustic-women-ethnic-motifs-printed-dobby-kurta/49353278/buy",
+    "referenceName": "Anouk Rustic Women Ethnic Motifs Printed Dobby Kurta"
+  },
+  "sangria-floral-kurta": {
+    "kind": "style",
+    "source": "https://www.myntra.com/kurtas/sangria/sangria-women-floral-printed-flared-sleeves-kurta/46924902/buy",
+    "referenceName": "Sangria Women Floral Printed Flared Sleeves Kurta"
+  },
+  "biba-floral-kurta": {
+    "kind": "style",
+    "source": "https://www.myntra.com/kurtas/biba/biba-women-floral-yoke-design-thread-work-kurta/39898335/buy",
+    "referenceName": "Biba Women Floral Yoke Design Thread Work Kurta"
+  },
+  "szn-floral-kurta": {
+    "kind": "style",
+    "source": "https://www.myntra.com/kurtas/szn/szn-women-brown-floral-printed-with-lace-work-straight-cotton-brown-stitched-kurta/36872914/buy",
+    "referenceName": "SZN Women Brown Floral Printed With Lace Work Straight Cotton Brown Stitched Kurta"
+  },
+  "kalini-kurta-set": {
+    "kind": "style",
+    "source": "https://www.myntra.com/kurta-sets/kalini/kalini-women-printed-viscose-rayon-kurta-sets-with-dupatta/36586996/buy",
+    "referenceName": "KALINI Women Printed Viscose Rayon Kurta Sets With Dupatta"
+  },
+  "womens-halter-top": {
+    "kind": "style",
+    "source": "https://www.myntra.com/tops/stylecast+x+revolte/stylecast-x-revolte-women-polka-dot-printed-halter-neck-crop-top/36530517/buy",
+    "referenceName": "StyleCast x Revolte Women Polka Dot Printed Halter Neck Crop Top"
+  },
+  "womens-sleeveless-top": {
+    "kind": "style",
+    "source": "https://www.myntra.com/tops/anouk/anouk-women-ethnic-motif-printed-sleeveless-cotton-peplum-crop-top-/29958952/buy",
+    "referenceName": "Anouk Women Ethnic Motif Printed Sleeveless Cotton Peplum Crop Top"
+  },
+  "womens-tank-top": {
+    "kind": "style",
+    "source": "https://www.myntra.com/tops/jockey/jockey-super-combed-cotton-rib-fabric-slim-fit-solid-tank-top-a113/18639258/buy",
+    "referenceName": "Jockey Super Combed Cotton Rib Fabric Slim Fit Solid Tank Top-A113"
+  },
+  "womens-full-sleeve-fitted-top": {
+    "kind": "style",
+    "source": "https://www.myntra.com/tops/stylecast/stylecast-women-animal-printed-v-neck-long-sleeves-opaque-casual-top/30272176/buy",
+    "referenceName": "StyleCast Women Animal Printed V-Neck Long Sleeves Opaque Casual Top"
+  },
+  "womens-fitted-top": {
+    "kind": "style",
+    "source": "https://www.myntra.com/tops/stylecast/stylecast-women-v-neck-fitted-crop-top/34299875/buy",
+    "referenceName": "StyleCast Women V-Neck Fitted Crop Top"
+  },
+  "womens-crop-top": {
+    "kind": "style",
+    "source": "https://www.myntra.com/tops/kidello/kidello-cotton-crop-top/45544817/buy",
+    "referenceName": "Kidello Cotton Crop Top"
+  },
+  "womens-short-kurta": {
+    "kind": "style",
+    "source": "https://www.myntra.com/kurtas/kimaternity/kimaternity-women-floral-printed-floral-short-kurta/49362578/buy",
+    "referenceName": "KIMATERNITY Women Floral Printed Floral Short Kurta"
+  },
+  "womens-anarkali-kurta": {
+    "kind": "style",
+    "source": "https://www.myntra.com/kurtas/kalini/kalini-women-jacquard-anarkali-kurta/49215341/buy",
+    "referenceName": "KALINI Women Jacquard Anarkali Kurta"
+  },
+  "roadster-floral-top": {
+    "kind": "style",
+    "source": "https://www.myntra.com/tops/roadster/the-roadster-lifestyle-co-floral-embroidered-long-sleeve-crop-top/38256615/buy",
+    "referenceName": "The Roadster Lifestyle Co Floral Embroidered Long Sleeve Crop Top"
+  },
+  "fbar-cotton-blend-tank": {
+    "kind": "style",
+    "source": "https://www.myntra.com/tops/fbar/fbar-pack-of-2-scoop-neck-cotton-tank-top/23841320/buy",
+    "referenceName": "FBAR Pack Of 2 Scoop Neck Cotton Tank Top"
+  },
+  "szn-crop-top-market": {
+    "kind": "style",
+    "source": "https://www.myntra.com/tops/szn/szn-crop-top/39059785/buy",
+    "referenceName": "SZN Crop Top"
+  },
+  "hm-draped-jersey-top": {
+    "kind": "style",
+    "source": "https://www.myntra.com/tops/h%26m/hm-regular-fit-draped-jersey-top/48573774/buy",
+    "referenceName": "H&M Regular Fit Draped Jersey Top"
+  },
+  "glitchez-halter-top-market": {
+    "kind": "style",
+    "source": "https://www.myntra.com/tops/fusion+by+glitchez/fusion-by-glitchez-paisley-printed-halter-neck-top/36225487/buy",
+    "referenceName": "fusion by glitchez Paisley Printed Halter Neck Top"
+  },
+  "moda-rapido-halter-crop": {
+    "kind": "style",
+    "source": "https://www.myntra.com/tops/moda%2Brapido/moda-rapido-halter-neck-crop-top/40991363/buy",
+    "referenceName": "Moda Rapido Halter Neck Crop Top"
   }
-}
-const productPhotos = {
-  "maybelline-colossal-mascara": "https://www.colorshow.pk/cdn/shop/products/Mayb-CECM_1.jpg?v=1619520951",
-  "maybelline-sky-high": "https://www.maybelline.co.in/-/media/project/loreal/brand-sites/mny/apac/in/products/eye-makeup/mascara/lash-sensational-sky-high-mascara/modules/product-info/lasd-day-carousal_1.jpg?ch=530&cw=530&cx=0&cy=0&hash=E1DA192564B764A8FB0F03CC8F981895&rev=edaa8e7ac7914e6ab1ea3a4c94c9dbf1",
-  "cetaphil-cleanser": "https://images-static.nykaa.com/media/catalog/product/b/1/b1d618aNYCETA0000006_1.jpg",
-  "simple-refreshing-face-wash": "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&fm=jpg&q=82&w=1000",
-  "minimalist-salicylic-cleanser": "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&fm=jpg&q=82&w=1000",
-  "cerave-hydrating-cleanser": "https://cdn11.bigcommerce.com/s-9wn8an8lno/images/stencil/500x659/products/13763/25988/CeraVe_Hydrating_Cleanser_473ml__01039.1712888041.png?c=1",
-  "minimalist-niacinamide-serum": "https://media.myaster.com/images/products/1068270/minimalist-10-niacinamide-face-serum-30ml/1068270_1.jpg",
-  "minimalist-vitamin-c-serum": "https://nutriderma.co.za/cdn/shop/files/Hyaluronic_serum_6a0a119b-e8f2-4b3b-b766-3d25c1839024.jpg?v=1759318130&width=1200",
-  "plum-green-tea-toner": "https://www.bbassets.com/media/uploads/p/l/1200006486_2-plum-green-tea-alcohol-free-toner.jpg",
-  "raaga-detanning-cream": "https://images-static.nykaa.com/media/catalog/product/6/7/67b40ae8902979026109_m8.jpg?tr=w-500"
+};
+const otherPhotos = {
+  "ajmal-neea": "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&fm=jpg&q=82&w=1000",
+  "bewakoof-sling": "https://images.unsplash.com/photo-1594223274512-ad4803739b7c?auto=format&fit=crop&fm=jpg&q=82&w=1000"
 };
 for (const product of productCatalog) {
-  if (productPhotos[product.id]) product.imageUrl = productPhotos[product.id];
+  const photo = catalogPhotos[product.id];
+  if (photo) {
+    product.imageUrl = `/catalog-images/${product.id}.svg`;
+    product.imageKind = photo.kind;
+    product.imageSource = photo.source;
+    product.imageReferenceName = photo.referenceName || product.name;
+    product.illustrationOnly = false;
+  } else if (["fashion", "makeup", "skincare"].includes(product.category)) {
+    product.illustrationOnly = true;
+  } else if (otherPhotos[product.id]) {
+    product.imageUrl = otherPhotos[product.id];
+  }
 }
 if (typeof module !== "undefined" && module.exports) module.exports = productCatalog;
 if (typeof window !== "undefined") window.MIRAE_PRODUCTS = productCatalog;

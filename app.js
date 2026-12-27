@@ -64,7 +64,7 @@ function safeImageUrl(value) {
   if (!value || typeof value !== "string") return "";
   try {
     const url = new URL(value, window.location.origin);
-    return url.protocol === "https:" ? url.href : "";
+    return url.protocol === "https:" || (url.origin === window.location.origin && /^\/catalog-images\/[a-z0-9-]+\.svg$/.test(url.pathname)) ? url.href : "";
   } catch { return ""; }
 }
 
@@ -116,6 +116,16 @@ function visualMarkup(product) {
   </div>`;
 }
 
+function photoCaption(product) {
+  if (product.imageKind === "style") return "MYNTRA STYLE REFERENCE";
+  if (product.imageKind === "product") return "PRODUCT PHOTO";
+  return product.illustrationOnly ? "STYLE ILLUSTRATION" : "VISUAL INSPIRATION";
+}
+
+function productPhotoClass(product) {
+  return product.imageKind ? (product.category === "fashion" ? " product-photo--fashion" : " product-photo--packshot") : "";
+}
+
 function productCard(product) {
   const saved = state.wishlist.includes(product.id);
   const image = safeImageUrl(product.imageUrl);
@@ -125,8 +135,8 @@ function productCard(product) {
     <div class="product-art-wrap" data-open-product="${escapeHtml(product.id)}">
       ${product.badge ? `<span class="product-badge">${escapeHtml(product.badge)}</span>` : ""}
       ${visualMarkup(product)}
-      <img class="product-photo" src="${escapeHtml(image)}" alt="Illustrative ${escapeHtml(categoryLabels[product.category] || "product")} photo" ${image ? "" : "hidden"} loading="lazy" decoding="async" />
-      ${image || product.illustrationOnly ? `<span class="product-image-caption">${product.illustrationOnly ? "STYLE ILLUSTRATION" : "VISUAL INSPIRATION"}</span>` : ""}
+      <img class="product-photo${productPhotoClass(product)}" src="${escapeHtml(image)}" alt="Illustrative ${escapeHtml(categoryLabels[product.category] || "product")} photo" ${image ? "" : "hidden"} loading="lazy" decoding="async" />
+      ${image || product.illustrationOnly ? `<span class="product-image-caption">${photoCaption(product)}</span>` : ""}
       <button class="favorite-button ${saved ? "is-saved" : ""}" data-favorite="${escapeHtml(product.id)}" aria-label="${saved ? "Remove from" : "Save to"} your edit" aria-pressed="${saved}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 8.5c0 5.1-8.5 10.1-8.5 10.1S3.5 13.6 3.5 8.5A4.3 4.3 0 0 1 12 6a4.3 4.3 0 0 1 8.5 2.5Z"></path></svg></button>
     </div>
     <div class="product-info">
@@ -244,7 +254,7 @@ function drawerItem(product, quantity = 1, showQuantity = true, itemKey = produc
   const image = safeImageUrl(product.imageUrl);
   const lineTotal = Number(product.price || 0) * quantity;
   return `<article class="drawer-item">
-    <div class="product-art-wrap">${visualMarkup(product)}<img class="product-photo" src="${escapeHtml(image)}" alt="" ${image ? "" : "hidden"} loading="lazy" decoding="async" /></div>
+    <div class="product-art-wrap">${visualMarkup(product)}<img class="product-photo${productPhotoClass(product)}" src="${escapeHtml(image)}" alt="" ${image ? "" : "hidden"} loading="lazy" decoding="async" /></div>
     <div><span class="drawer-item-brand">${escapeHtml(product.brand || "Drape & Dew Edit")}</span><div class="drawer-item-name">${escapeHtml(product.name)}</div>${optionLabel ? `<span class="drawer-item-brand">${escapeHtml(optionLabel)}</span>` : ""}<span class="drawer-item-price">${money.format(product.price)} each${quantity > 1 ? ` · ${money.format(lineTotal)} total` : ""}</span>
     ${showQuantity ? `<div class="quantity-control"><button aria-label="Decrease quantity" data-quantity="${escapeHtml(itemKey)}" data-delta="-1">−</button><span>${quantity}</span><button aria-label="Increase quantity" data-quantity="${escapeHtml(itemKey)}" data-delta="1">＋</button></div>` : `<button class="wishlist-quick-add" data-add="${escapeHtml(product.id)}">Add to bag ＋</button>`}</div>
     <button class="remove-button" data-remove="${escapeHtml(itemKey)}" data-list="${showQuantity ? "bag" : "wishlist"}">Remove</button>
@@ -749,10 +759,11 @@ function showProduct(id) {
   if (!product) return;
   const options = productOptions(product);
   const image = safeImageUrl(product.imageUrl);
+  const photoSource = safeExternalUrl(product.imageSource);
   const supportsTryOn = ["lipstick", "foundation", "concealer"].includes(product.visual);
   $("#modalBody").innerHTML = `<div class="modal-product-layout">
-    <div class="product-art-wrap">${visualMarkup(product)}<img class="product-photo" src="${escapeHtml(image)}" alt="Illustrative product photo" ${image ? "" : "hidden"} />${image ? `<span class="product-image-caption">VISUAL INSPIRATION</span>` : ""}</div>
-    <div class="modal-product-copy"><span class="section-overline">${escapeHtml(product.brand || "Drape & Dew Edit")} · ${escapeHtml(categoryLabels[product.category] || "Curated pick")}</span><h2 id="modalTitle">${escapeHtml(product.name)}</h2>${Number(product.rating) > 0 ? `<div class="product-rating"><span class="stars">★★★★★</span><span>${Number(product.rating).toFixed(1)}${Number(product.reviews) > 0 ? ` · ${Number(product.reviews)} reviews` : ""}</span></div>` : ""}<div class="modal-price">${money.format(product.price)}${product.originalPrice > product.price ? ` <span class="product-original">${money.format(product.originalPrice)}</span>` : ""}</div><p>${escapeHtml(product.description || "A feel-good favourite, chosen for the Drape & Dew edit.")}</p>${safeExternalUrl(product.marketLink) ? `<a class="market-link modal-market-link" href="${escapeHtml(safeExternalUrl(product.marketLink))}" target="_blank" rel="noopener noreferrer">Check live price and stock at retailer <span aria-hidden="true">↗</span></a>` : ""}${supportsTryOn ? `<button class="tryon-card-link modal-tryon-link" data-action="open-tryon" data-tryon-product="${escapeHtml(product.visual)}">Try this shade live <span aria-hidden="true">↗</span></button>` : ""}<button class="add-button" data-add="${escapeHtml(product.id)}">Add to bag <span>＋</span></button><button class="text-button modal-save" data-favorite="${escapeHtml(product.id)}">${state.wishlist.includes(product.id) ? "♥ Saved to your edit" : "♡ Save for later"}</button></div>
+    <div class="product-art-wrap">${visualMarkup(product)}<img class="product-photo${productPhotoClass(product)}" src="${escapeHtml(image)}" alt="Illustrative product photo" ${image ? "" : "hidden"} />${image ? `<span class="product-image-caption">${photoCaption(product)}</span>` : ""}</div>
+    <div class="modal-product-copy"><span class="section-overline">${escapeHtml(product.brand || "Drape & Dew Edit")} · ${escapeHtml(categoryLabels[product.category] || "Curated pick")}</span><h2 id="modalTitle">${escapeHtml(product.name)}</h2>${photoSource ? `<p class="photo-source"><a href="${escapeHtml(photoSource)}" target="_blank" rel="noopener noreferrer">${product.imageKind === "style" ? "View Myntra style reference" : "View photo source"} ↗</a> · ${escapeHtml(product.imageReferenceName || product.name)}. Packaging, size or shade may vary.</p>` : ""}${Number(product.rating) > 0 ? `<div class="product-rating"><span class="stars">★★★★★</span><span>${Number(product.rating).toFixed(1)}${Number(product.reviews) > 0 ? ` · ${Number(product.reviews)} reviews` : ""}</span></div>` : ""}<div class="modal-price">${money.format(product.price)}${product.originalPrice > product.price ? ` <span class="product-original">${money.format(product.originalPrice)}</span>` : ""}</div><p>${escapeHtml(product.description || "A feel-good favourite, chosen for the Drape & Dew edit.")}</p>${safeExternalUrl(product.marketLink) ? `<a class="market-link modal-market-link" href="${escapeHtml(safeExternalUrl(product.marketLink))}" target="_blank" rel="noopener noreferrer">Check live price and stock at retailer <span aria-hidden="true">↗</span></a>` : ""}${supportsTryOn ? `<button class="tryon-card-link modal-tryon-link" data-action="open-tryon" data-tryon-product="${escapeHtml(product.visual)}">Try this shade live <span aria-hidden="true">↗</span></button>` : ""}<button class="add-button" data-add="${escapeHtml(product.id)}">Add to bag <span>＋</span></button><button class="text-button modal-save" data-favorite="${escapeHtml(product.id)}">${state.wishlist.includes(product.id) ? "♥ Saved to your edit" : "♡ Save for later"}</button></div>
   </div>`;
   const optionMarkup = [
     product.shades?.length ? `<label class="product-option">Shade <span class="product-option-swatch" style="--swatch:${escapeHtml(product.shades[options.shade]?.color || "#888")}"></span><select data-product-shade="${escapeHtml(id)}">${product.shades.map((shade, index) => `<option value="${index}" ${index === options.shade ? "selected" : ""}>${escapeHtml(shade.name)}</option>`).join("")}</select></label><small class="product-option-note">Approximate swatch colours. Check shade availability at the retailer.</small>` : "",
