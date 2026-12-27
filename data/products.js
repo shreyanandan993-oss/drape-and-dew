@@ -931,6 +931,21 @@ productCatalog.unshift(...featuredIndia);
 // Product-specific photos are bundled so the catalog also works without retailer hotlinks.
 // Style references are identified separately from photos of the listed product.
 const catalogPhotos = {
+    "mascara-brown": {
+      "kind": "shade",
+      "source": "https://www.dm.pl/p/d/1677895/maybelline-new-york-tusz-do-rzes-lash-sensational-sky-high-brown",
+      "referenceName": "Maybelline Lash Sensational Sky High · True Brown"
+    },
+    "mascara-dark-brown": {
+      "kind": "shade",
+      "source": "https://www.tirabeauty.com/product/fae-beauty-brush-2-in-1-mascara--brow-gel---dark-brown-10g-6nkkns6igqk3",
+      "referenceName": "FAE Beauty Brash 2-in-1 Mascara & Brow Gel · Dark Brown"
+    },
+    "mascara-grey": {
+      "kind": "shade",
+      "source": "https://www.glistencosmetics.com/products/cool-grey-spectra-lash-mascara-glisten-cosmetics",
+      "referenceName": "Glisten Cosmetics Spectra Lash · Cool Grey"
+    },
   "roadster-white-cotton-tee": {
     "kind": "product",
     "source": "https://www.myntra.com/tshirts/roadster/roadster-women-white-cotton-pure-cotton-t-shirt/2355195/buy"
