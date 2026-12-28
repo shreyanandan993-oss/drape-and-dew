@@ -810,3 +810,69 @@ main { max-width: 1430px; padding: 0 4.3% 45px; margin: 0 auto; }
 .fashion-filters select { max-width:180px; min-height:34px; padding:5px 10px; border:1px solid #ddcec5; border-radius:8px; background:#fffdfa; color:#493b37; font:inherit; font-size:12px; }
 .fashion-filters .text-button { min-height:34px; }
 .product-style-details { display:block; color:#75655d; font-size:11px; line-height:1.5; margin:2px 0 6px; }
+
+
+/* The front display uses explicit layers so the full products stay visible
+   across browsers, including Safari's 3D compositing pipeline. */
+.hero {
+  perspective: none;
+  transform-style: flat;
+}
+.hero-art {
+  isolation: isolate;
+  perspective: none;
+  transform-style: flat;
+  transform: none;
+  will-change: auto;
+}
+.hero-sun { z-index: 0; }
+.hero-halo { z-index: 1; }
+.pedestal-back { z-index: 2; }
+.pedestal-front { z-index: 3; }
+.hero-star { z-index: 4; pointer-events: none; }
+.hero-object {
+  transform-style: flat;
+  transform-origin: center bottom;
+  translate: var(--scene-shift-x, 0px) var(--scene-shift-y, 0px);
+  transition: translate .18s cubic-bezier(.2,.7,.2,1);
+}
+.hero-object-perfume { z-index: 5; transform: rotate(-9deg); }
+.hero-object-bag { z-index: 5; transform: rotate(5deg); }
+.hero-object-serum { z-index: 6; transform: rotate(-3deg); }
+.hero-object-lip { z-index: 7; transform: rotate(8deg); }
+.hero-art-caption { z-index: 8; pointer-events: none; }
+
+@media (min-width: 761px) {
+  .hero { min-height: 365px; }
+  .hero-art { min-height: 365px; }
+  .hero-sun { width: 240px; height: 240px; top: 38px; }
+  .hero-halo { top: 170px; }
+  .pedestal-back { width: 315px; height: 62px; bottom: 52px; }
+  .pedestal-front { width: 270px; height: 49px; bottom: 32px; }
+  .hero-object-perfume { left: calc(50% - 153px); bottom: 86px; transform: rotate(-9deg) scale(1.1); }
+  .hero-object-serum { left: calc(50% - 79px); bottom: 93px; transform: rotate(-3deg) scale(1.12); }
+  .hero-object-lip { left: calc(50% + 12px); bottom: 94px; transform: rotate(8deg) scale(1.12); }
+  .hero-object-bag { left: calc(50% + 66px); bottom: 85px; transform: rotate(5deg) scale(1.1); }
+}
+
+@media (max-width: 760px) {
+  .hero-object-serum { transform: rotate(-3deg) scale(.83); }
+  .hero-object-lip { transform: rotate(8deg) scale(.82); }
+  .hero-object-bag { transform: rotate(5deg) scale(.82); }
+  .hero-object-perfume { transform: rotate(-9deg) scale(.82); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-object { translate: none; transition: none; }
+}
+
+@media (min-width: 761px) and (max-width: 1100px) {
+  .hero-sun { width: 210px; height: 210px; top: 45px; }
+  .hero-halo { width: 285px; }
+  .pedestal-back { width: 265px; }
+  .pedestal-front { width: 230px; }
+  .hero-object-perfume { left: calc(50% - 133px); transform: rotate(-9deg) scale(.9); }
+  .hero-object-serum { left: calc(50% - 70px); transform: rotate(-3deg) scale(.94); }
+  .hero-object-lip { left: calc(50% + 8px); transform: rotate(8deg) scale(.94); }
+  .hero-object-bag { left: calc(50% + 53px); transform: rotate(5deg) scale(.94); }
+}
