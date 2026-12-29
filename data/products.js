@@ -2212,5 +2212,116 @@ for (const product of productCatalog) {
     product.imageUrl = otherPhotos[product.id];
   }
 }
+
+// Bag designs use local illustrations. Prices are examples for this demo.
+const bagEdit = [
+  {
+    "id": "bewakoof-sling",
+    "name": "Lost Structured Sling Bag",
+    "t": "sling",
+    "description": "Structured compact crossbody with an adjustable long strap and front flap.",
+    "colour": "Tan",
+    "price": 521,
+    "slug": "women-sling-bag"
+  },
+  {
+    "id": "womens-backpack",
+    "name": "Everyday Women’s Backpack",
+    "t": "backpack",
+    "description": "A zip top backpack with padded shoulder straps and a front pocket for daily essentials.",
+    "colour": "Olive green",
+    "price": 1299,
+    "slug": "women-backpacks"
+  },
+  {
+    "id": "womens-tote-bag",
+    "name": "Everyday Canvas Tote Bag",
+    "t": "tote",
+    "description": "A roomy canvas tote with long handles and a wide opening for errands and work.",
+    "colour": "Sand",
+    "price": 899,
+    "slug": "women-tote-bags"
+  },
+  {
+    "id": "womens-shoulder-bag",
+    "name": "Classic Shoulder Bag",
+    "t": "shoulder",
+    "description": "A structured shoulder bag with a short strap and a secure top closure.",
+    "colour": "Rose",
+    "price": 1199,
+    "slug": "women-shoulder-bags"
+  },
+  {
+    "id": "womens-satchel",
+    "name": "Buckle Detail Satchel",
+    "t": "satchel",
+    "description": "A structured satchel with a top handle, flap and buckle details.",
+    "colour": "Brown",
+    "price": 1599,
+    "slug": "women-satchel-bags"
+  },
+  {
+    "id": "womens-hobo",
+    "name": "Soft Crescent Hobo Bag",
+    "t": "hobo",
+    "description": "A slouchy crescent shoulder bag with a curved opening and single strap.",
+    "colour": "Plum",
+    "price": 1299,
+    "slug": "women-hobo-bags"
+  },
+  {
+    "id": "womens-bucket",
+    "name": "Drawstring Bucket Bag",
+    "t": "bucket",
+    "description": "A rounded bucket bag with a gathered drawstring opening and shoulder strap.",
+    "colour": "Caramel",
+    "price": 1099,
+    "slug": "women-bucket-bags"
+  },
+  {
+    "id": "womens-clutch",
+    "name": "Evening Envelope Clutch",
+    "t": "clutch",
+    "description": "A slim envelope clutch with a pointed flap and metallic clasp for occasions.",
+    "colour": "Forest green",
+    "price": 999,
+    "slug": "women-clutch"
+  },
+  {
+    "id": "womens-baguette",
+    "name": "Classic Baguette Bag",
+    "t": "baguette",
+    "description": "A compact elongated shoulder bag with a short curved strap and zip closure.",
+    "colour": "Dusty pink",
+    "price": 1199,
+    "slug": "women-baguette-bags"
+  },
+  {
+    "id": "womens-laptop-tote",
+    "name": "Work Laptop Tote",
+    "t": "work",
+    "description": "A structured work tote with two handles and room for a laptop and documents.",
+    "colour": "Navy",
+    "price": 1899,
+    "slug": "women-laptop-bags"
+  }
+];
+for (const design of bagEdit) {
+  let product = productCatalog.find(item => item.id === design.id);
+  if (!product) {
+    product = { id: design.id, brand: "Drape & Dew Edit", category: "accessories",
+      price: design.price, originalPrice: design.price, visual: "bag" };
+    productCatalog.push(product);
+  }
+  Object.assign(product, {
+    name: design.name, description: design.description + " Sample design and price.",
+    colour: design.colour, bagStyle: design.t, badge: design.t.toUpperCase() + " · SAMPLE",
+    imageUrl: "/catalog-images/" + design.id + ".svg", imageKind: "illustration",
+    imageReferenceName: design.name, illustrationOnly: true,
+    marketLink: "https://www.myntra.com/" + design.slug
+  });
+  delete product.imageSource;
+}
+
 if (typeof module !== "undefined" && module.exports) module.exports = productCatalog;
 if (typeof window !== "undefined") window.MIRAE_PRODUCTS = productCatalog;

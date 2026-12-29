@@ -118,6 +118,7 @@ function visualMarkup(product) {
 }
 
 function photoCaption(product) {
+  if (product.imageKind === "illustration") return "DESIGN ILLUSTRATION";
   if (product.imageKind === "shade") return "SHADE REFERENCE";
   if (product.imageKind === "style") return "MYNTRA STYLE REFERENCE";
   if (product.imageKind === "product") return "PRODUCT PHOTO";
@@ -190,7 +191,7 @@ function visibleProducts() {
   let results = state.products.filter(product => categoryMatches(product, state.category));
   if (state.category === "fashion") results = results.filter(product => fashionFilterMatches(product, state.fashionFilters));
   const term = state.query.trim().toLowerCase();
-  if (term) results = results.filter(product => [product.name, product.brand, product.category, product.colour, product.sleeveLength, product.sleeveStyle, product.silhouette, product.neckline, product.pattern].filter(Boolean).join(" ").toLowerCase().includes(term));
+  if (term) results = results.filter(product => [product.name, product.brand, product.category, product.colour, product.bagStyle && "bag bags", product.sleeveLength, product.sleeveStyle, product.silhouette, product.neckline, product.pattern].filter(Boolean).join(" ").toLowerCase().includes(term));
   if (state.sort === "price-low") results.sort((a, b) => a.price - b.price);
   if (state.sort === "price-high") results.sort((a, b) => b.price - a.price);
   if (state.sort === "rating") results.sort((a, b) => b.rating - a.rating);
