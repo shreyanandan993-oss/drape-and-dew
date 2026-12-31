@@ -1,5 +1,9 @@
 # Drape & Dew
 
+<div align="center">
+  <img src="docs/visuals/drape-dew-logo.svg" alt="Drape & Dew logo with a flowing hanger and dew drop" width="360" />
+</div>
+
 **A considered edit for beauty, skincare and everyday style.**
 
 [Open the live Render demo](https://drape-dew-store.onrender.com) · [Open the Vercel preview](https://drape-and-dew.vercel.app) · [MIT License](LICENSE)
