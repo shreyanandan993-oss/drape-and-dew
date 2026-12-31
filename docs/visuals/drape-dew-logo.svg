@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-labelledby="title desc">
+  <title id="title">Drape &amp; Dew</title>
+  <desc id="desc">A warm editorial logo with a flowing fabric hanger and a dew drop.</desc>
+  <defs>
+    <linearGradient id="fabric" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#cf9ca6" />
+      <stop offset="0.55" stop-color="#b8b59d" />
+      <stop offset="1" stop-color="#d6b47c" />
+    </linearGradient>
+    <linearGradient id="drop" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#9ab9ac" />
+      <stop offset="1" stop-color="#597f70" />
+    </linearGradient>
+  </defs>
+  <rect x="28" y="28" width="968" height="968" rx="72" fill="#f8f4ed" />
+  <rect x="48" y="48" width="928" height="928" rx="58" fill="none" stroke="#e6ddd1" stroke-width="3" />
+  <g fill="none" stroke="#433744" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M512 139c0-32 25-56 56-56 24 0 40 15 40 36 0 18-13 29-31 30" stroke-width="13" />
+    <path d="M512 151 326 286l186 96 186-96-186-135Z" stroke-width="14" />
+  </g>
+  <path d="M349 301c5 128 34 209 163 293 129-84 158-165 163-293l-163 87-163-87Z" fill="url(#fabric)" opacity=".95" />
+  <path d="M392 324c10 103 39 165 120 224M632 324c-10 103-39 165-120 224" fill="none" stroke="#f8f4ed" stroke-width="10" stroke-linecap="round" opacity=".82" />
+  <path d="M512 382c-29 42-53 67-53 101a53 53 0 0 0 106 0c0-34-24-59-53-101Z" fill="url(#drop)" stroke="#f8f4ed" stroke-width="10" />
+  <path d="M483 483c2 18 13 30 29 34" fill="none" stroke="#dce8de" stroke-width="8" stroke-linecap="round" opacity=".85" />
+  <g fill="#c9959f">
+    <circle cx="270" cy="290" r="7" /><circle cx="754" cy="290" r="7" />
+    <path d="M512 205v28m-14-14h28M286 408v22m-11-11h22M738 408v22m-11-11h22" fill="none" stroke="#b79b8a" stroke-width="5" stroke-linecap="round" />
+  </g>
+  <text x="512" y="731" text-anchor="middle" fill="#433744" font-family="Georgia, 'Times New Roman', serif" font-size="86" letter-spacing="2">Drape &amp; Dew</text>
+  <path d="M344 772h336" stroke="#d8cabb" stroke-width="2" />
+  <text x="512" y="826" text-anchor="middle" fill="#68796d" font-family="Arial, Helvetica, sans-serif" font-size="24" letter-spacing="6">A SOFTER EDIT FOR EVERYDAY</text>
+</svg>
